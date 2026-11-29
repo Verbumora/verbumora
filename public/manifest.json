@@ -1,0 +1,21 @@
+{
+  "name": "Verbumora",
+  "short_name": "Verbumora",
+  "description": "Grow closer to God through His Word and prayer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F3E8",
+  "theme_color": "#123C32",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
