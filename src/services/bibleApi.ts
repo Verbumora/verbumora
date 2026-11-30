@@ -66,6 +66,7 @@ interface ApiBibleResponse {
 }
 
 const API_BASE = "/api-bible/v1/bibles";
+const API_KEY = import.meta.env.VITE_API_BIBLE_KEY; 
 
 const BOOK_CODES: Record<string, string> = {
   genesis: "GEN",
@@ -178,7 +179,11 @@ export async function getBibleVerse(
   });
 
   const url = `${API_BASE}/${translation.id}/passages/${encodeURIComponent(passageId)}?${params.toString()}`;
-  const response = await fetch(url);
+  const response = await fetch(url, {
+  headers: {
+    "api-key": API_KEY || "",
+  }
+});
   const result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
 
   if (!response.ok) {
