@@ -181,7 +181,7 @@ const openNoteEditor = (dk: string) => {
   const dateKey = getDateKey(displayDate);
   const selectedPlan = READING_PLANS.find((plan) => plan.id === selectedPlanId) ?? null;
   const selectedPlanDay = selectedPlan?.days[selectedPlanDayIndex] ?? null;
-  const cacheKey = `${VERSE_CACHE_PREFIX}${dateKey}-${selectedTranslation}`;
+  const cacheKey = `${VERSE_CACHE_PREFIX}${dateKey}-${selectedTranslation}-${reference}`;
   const contextCacheKey = `${VERSE_CACHE_PREFIX}${dateKey}-${selectedTranslation}-context`;
   const completedKey = `verbumora-completed-${dateKey}`;
 
@@ -487,32 +487,28 @@ const openNoteEditor = (dk: string) => {
     selectedTranslation,
   ]);
 
-  // 1. Register service worker and calculate reading streak.
-  useEffect(() => {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(console.error);
-    }
+ // 1. Calculate reading streak.
+useEffect(() => {
+  let currentStreak = 0;
+  const checkDate = new Date();
 
-let currentStreak = 0;
-const checkDate = new Date();
-
-// If today isn't marked complete, start counting from yesterday.
-const todayKey = getDateKey(checkDate);
-if (localStorage.getItem(`verbumora-completed-${todayKey}`) !== "true") {
-  checkDate.setDate(checkDate.getDate() - 1);
-}
-
-while (true) {
-  const key = `verbumora-completed-${getDateKey(checkDate)}`;
-  if (localStorage.getItem(key) === "true") {
-    currentStreak++;
+  // If today isn't marked complete, start counting from yesterday.
+  const todayKey = getDateKey(checkDate);
+  if (localStorage.getItem(`verbumora-completed-${todayKey}`) !== "true") {
     checkDate.setDate(checkDate.getDate() - 1);
-  } else {
-    break;
   }
-}
-setStreak(currentStreak);
-  }, [now, isCompleted]);
+
+  while (true) {
+    const key = `verbumora-completed-${getDateKey(checkDate)}`;
+    if (localStorage.getItem(key) === "true") {
+      currentStreak++;
+      checkDate.setDate(checkDate.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  setStreak(currentStreak);
+}, [isCompleted]);
 
   // 2. Load saved completion, saved items, reminder and notification settings.
   useEffect(() => {
@@ -1099,7 +1095,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
         
 
         <div className="header-actions">
-          
+
           <button
             className="icon-btn light-icon"
             onClick={() => setShowSavedModal(true)}
@@ -1197,7 +1193,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                   <div className="scrollable-content">
                     <p className="scripture-text">“{verse?.text.trim()}”</p>
                     <p className="scripture-ref">
-                      {verse?.reference} <span className="dot">•</span>{" "}
+                      {reference} <span className="dot">•</span>{" "}
                       {BIBLE_TRANSLATIONS[selectedTranslation].abbreviation}
                     </p>
                     {verse?.copyright && (
@@ -1593,7 +1589,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                     {viewingDate ? "SCRIPTURE FOR THIS DAY" : "TODAY'S SCRIPTURE"}
                   </span>
                   <h3 className="reading-reference">
-                    {verse?.reference || reference}
+                    {reference}
                   </h3>
                 </div>
                 <span className="reading-translation">

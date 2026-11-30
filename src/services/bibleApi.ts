@@ -298,11 +298,11 @@ export async function getBibleContext(
 ): Promise<BibleContext> {
   const { firstVerseId, lastVerseId } = getPassageBounds(reference);
 
-  const firstPromise = fetchSingleVerseDetails(translationId, firstVerseId, true);
+  const firstPromise = fetchSingleVerseDetails(translationId, firstVerseId, false);
   const lastPromise =
-    firstVerseId === lastVerseId
-      ? firstPromise
-      : fetchSingleVerseDetails(translationId, lastVerseId, true);
+  firstVerseId === lastVerseId
+    ? firstPromise
+    : fetchSingleVerseDetails(translationId, lastVerseId, false);
 
   const [firstResult, lastResult] = await Promise.all([firstPromise, lastPromise]);
   const previousCandidate = firstResult.data?.previous?.id;

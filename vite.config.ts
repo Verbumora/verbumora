@@ -69,7 +69,9 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       host: true,
+      allowedHosts: ["japheth-pro.local"],
       proxy: {
+        
         '/api-bible': {
           target: 'https://rest.api.bible',
           changeOrigin: true,
@@ -77,6 +79,7 @@ export default defineConfig(({ mode }) => {
           rewrite: (path) => path.replace(/^\/api-bible/, ''),
           headers: {
             'api-key': apiBibleKey || '',
+            
           },
         },
       },

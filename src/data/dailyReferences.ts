@@ -60,7 +60,7 @@ const masterVerseList: DailyReference[] = [
   { reference: "Psalm 34:4", reflection: "When we seek the Lord, He answers us. He delivers us from all our fears. We can call on Him in any situation.", prayer: "Lord, I am seeking You today. Thank You for hearing my cry and delivering me from my fears. Amen." },
   { reference: "Psalm 34:5", reflection: "Those who look to Him are radiant. When we focus on God, our faces reflect His light rather than our worries.", prayer: "Father, help me fix my eyes on You today. Let Your light shine through me to others. Amen." },
   { reference: "Psalm 34:8", reflection: "Taste and see that the Lord is good. Faith isn't just a belief; it's an experience of God's goodness in our daily lives.", prayer: "Lord, help me to experience Your goodness today in a real and tangible way. I trust You. Amen." },
-  { reference: "Psalm 34:18", reflection: "The Lord is close to the brokenhearted. When we feel crushed, He is nearer than we think, ready to comfort and heal.", prayer: "Father, thank You for being near to me when I am hurting. Please bring healing and comfort to my heart today. Amen." },
+  { reference: "Psalm 34:18", reflection: "The Lord is close to the brokenhearted. When we feel crushed, He is nearer than we think, ready to comfort and heal.", prayer: "Father, Thank You for being near to me when I am hurting. Please bring healing and comfort to my heart today. Amen." },
   { reference: "Psalm 36:5", reflection: "God's steadfast love reaches to the heavens, and His faithfulness to the clouds. His love for us is beyond measure.", prayer: "Lord, thank You for Your immeasurable love and faithfulness. Help me to rest in the security of Your love today. Amen." },
   { reference: "Psalm 37:3", reflection: "Trust in the Lord and do good. Faith is intertwined with action. When we trust God, we can focus on doing what is right.", prayer: "Father, help me to trust You today and focus on doing good. Let my actions reflect my faith in You. Amen." },
   { reference: "Psalm 37:4", reflection: "When we delight ourselves in the Lord, He changes our desires to align with His. He gives us the desires of our heart as we find our joy in Him.", prayer: "Lord, help me to find my deepest joy in You. Align my desires with Your will for my life. Amen." },
@@ -108,7 +108,7 @@ const masterVerseList: DailyReference[] = [
   { reference: "Psalm 91:1-2", reflection: "He who dwells in the shelter of the Most High will abide in the shadow of the Almighty. Dwelling is about dwelling, not just visiting.", prayer: "Father, thank You for being my shelter and my fortress. Help me to dwell in Your presence today. Amen." },
   { reference: "Psalm 91:4", reflection: "He will cover you with his pinions, and under his wings you will find refuge. God's protection is tender and strong.", prayer: "Lord, thank You for covering me with Your wings. I find my refuge in You today. Amen." },
   { reference: "Psalm 91:11", reflection: "For he will command his angels concerning you to guard you in all your ways. God actively watches over us.", prayer: "Father, thank You for commanding Your angels to guard me. Help me to trust in Your constant protection. Amen." },
-  { reference: "Psalm 92:1-2", reflection: "It is good to give thanks to the Lord, to sing praises to your name, O Most High. Gratitude is good for our souls.", prayer: "Lord, help me to give thanks to You today. Make gratitude my default response in all things. Amen." },
+  { reference: "Psalm 92:1-3", reflection: "It is good to give thanks to the Lord, to sing praises to your name, O Most High. Gratitude is good for our souls.", prayer: "Lord, help me to give thanks to You today. Make gratitude my default response in all things. Amen." },
   { reference: "Psalm 92:12-13", reflection: "The righteous flourish like the palm tree and grow like a cedar in Lebanon. Those who are planted in God's house will flourish.", prayer: "Father, help me to be planted in Your house. Let me flourish and bear fruit for Your kingdom today. Amen." },
   { reference: "Psalm 94:19", reflection: "When the cares of my heart are many, your consolations cheer my soul. God's comfort is greater than our greatest worries.", prayer: "Lord, when my heart is heavy today, bring Your comfort. Cheer my soul with Your presence. Amen." },
   { reference: "Psalm 98:1", reflection: "Oh sing to the Lord a new song, for he has done marvelous things! His right hand and his holy arm have worked salvation.", prayer: "Father, help me to sing a new song of praise today. I am grateful for the marvelous things You have done. Amen." },
@@ -360,7 +360,7 @@ export function getDailyReference(date: Date = new Date()): DailyReference {
   return yearlySchedule[safeIndex] || { 
     reference: "Psalm 118:24", 
     reflection: "This is the day the Lord has made; let us rejoice and be glad in it.",
-    prayer: "Father, thank You for the gift of today. Help me to find joy in Your presence. Amen."
+    prayer: "Father, Thank You for the gift of today. Help me to find joy in Your presence. Amen."
   };
 }
 
