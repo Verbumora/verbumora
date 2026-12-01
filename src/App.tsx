@@ -1,5 +1,5 @@
 
-
+import { Analytics } from "@vercel/analytics/react";
 import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 import {
@@ -3206,6 +3206,7 @@ if (dateKey && noteText) {
           </div>
         </div>
       )}
+       <Analytics />
     </div>
   );
 }
