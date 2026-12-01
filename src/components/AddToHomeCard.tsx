@@ -5,22 +5,30 @@ export default function AddToHomeCard() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Listen for the browser's install prompt (Android/Chrome)
+    // 1. Check if the app is already installed (running in standalone mode)
+    const isStandalone = 
+      window.matchMedia('(display-mode: standalone)').matches || 
+      (window.navigator as any).standalone;
+      
+    if (isStandalone) {
+      return; // Don't show if already installed
+    }
+
+    // 2. Check if it's a mobile device
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+    // 3. Show the card if it's a mobile device
+    if (isMobile) {
+      setIsVisible(true);
+    }
+
+    // 4. Listen for Android/Desktop Chrome prompt (Won't fire on iOS)
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      setIsVisible(true);
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-
-    // Optional: Show on iOS too, since iOS doesn't fire beforeinstallprompt
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-    
-    if (isIOS && !isStandalone) {
-      setIsVisible(true);
-    }
 
     return () => {
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
@@ -29,19 +37,24 @@ export default function AddToHomeCard() {
 
   const handleInstallClick = async () => {
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    
+
     if (isIOS) {
-      alert('To install on iPhone: Tap the Share icon at the bottom of Safari, then scroll down and select "Add to Home Screen".');
+      // iPhone Chrome and Safari require manual steps
+      alert('To install on iPhone: Tap the Share icon (square with arrow) at the bottom or top of your screen, then scroll down and select "Add to Home Screen".');
       return;
     }
 
     if (deferredPrompt) {
+      // Android Chrome
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         setIsVisible(false);
       }
       setDeferredPrompt(null);
+    } else {
+      // Fallback for browsers that don't support the prompt
+      alert('To install: Open your browser menu and select "Add to Home Screen" or "Install App".');
     }
   };
 
@@ -53,21 +66,26 @@ export default function AddToHomeCard() {
       onClick={handleInstallClick}
       style={{ cursor: "pointer" }}
     >
-      {/* Reusing your existing image container style, but with a phone icon */}
+      {/* Logo container matching the size of the bottom card images */}
       <div 
         className="list-feature-img" 
         style={{ 
-          backgroundColor: "var(--color-sage)", 
+          backgroundColor: "var(--color-cream)", 
           display: "flex", 
           alignItems: "center", 
           justifyContent: "center",
-          backgroundImage: "none" // Override any background images
+          padding: "8px" 
         }} 
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-          <line x1="12" y1="18" x2="12.01" y2="18" />
-        </svg>
+        <img 
+          src="/logo.png" 
+          alt="VerbumOra Logo" 
+          style={{ 
+            width: "100%", 
+            height: "100%", 
+            objectFit: "contain" 
+          }} 
+        />
       </div>
       
       <div className="list-feature-text">
