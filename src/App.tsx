@@ -19,6 +19,7 @@ import { READING_PLANS } from "./data/readingPlans";
 import { useNotes } from "./hooks/useNotes";
 import { NoteEditor } from "./components/NoteEditor";
 import AddToHomeCard from "./components/AddToHomeCard"; // Adjust path if necessary
+import { Analytics } from "@vercel/analytics/react";
 
 type Tab = "home" | "read" | "plans" | "reflect" | "pray";
 
@@ -3207,6 +3208,7 @@ if (dateKey && noteText) {
           </div>
         </div>
       )}
+      <Analytics />
     </div>
   );
 }
