@@ -178,13 +178,29 @@ export async function getBibleVerse(
     "include-verse-numbers": "false",
   });
 
-  const url = `${API_BASE}/${translation.id}/passages/${encodeURIComponent(passageId)}?${params.toString()}`;
-  const response = await fetch(url, {
-  headers: {
-    "api-key": API_KEY || "",
+  const passageUrl = `${API_BASE}/${translation.id}/passages/${encodeURIComponent(passageId)}?${params.toString()}`;
+  
+  let response = await fetch(passageUrl, {
+    headers: {
+      "api-key": API_KEY || "",
+    }
+  });
+
+  let result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
+
+  // FALLBACK: If the passage endpoint fails with 404 (common with Psalms in NIV),
+  // try the verse endpoint instead.
+  if (!response.ok && response.status === 404) {
+    const verseUrl = `${API_BASE}/${translation.id}/verses/${encodeURIComponent(passageId)}?${params.toString()}`;
+    
+    response = await fetch(verseUrl, {
+      headers: {
+        "api-key": API_KEY || "",
+      }
+    });
+    
+    result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
   }
-});
-  const result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
 
   if (!response.ok) {
     throw new Error(
@@ -277,10 +293,11 @@ async function fetchSingleVerseDetails(
 
   const url = `${API_BASE}/${translation.id}/verses/${encodeURIComponent(verseId)}?${params.toString()}`;
   const response = await fetch(url, {
-  headers: {
-    "api-key": API_KEY || "",
-  }
-});
+    headers: {
+      "api-key": API_KEY || "",
+    }
+  });
+  
   const result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
 
   if (!response.ok) {
@@ -309,9 +326,9 @@ export async function getBibleContext(
 
   const firstPromise = fetchSingleVerseDetails(translationId, firstVerseId, false);
   const lastPromise =
-  firstVerseId === lastVerseId
-    ? firstPromise
-    : fetchSingleVerseDetails(translationId, lastVerseId, false);
+    firstVerseId === lastVerseId
+      ? firstPromise
+      : fetchSingleVerseDetails(translationId, lastVerseId, false);
 
   const [firstResult, lastResult] = await Promise.all([firstPromise, lastPromise]);
   const previousCandidate = firstResult.data?.previous?.id;
