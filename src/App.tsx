@@ -488,6 +488,29 @@ const openNoteEditor = (dk: string) => {
     selectedTranslation,
   ]);
 
+    // Automatically update the PWA when a new version is deployed
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").then((registration) => {
+        // Check for updates every time the user opens the app
+        registration.update();
+
+        registration.onupdatefound = () => {
+          const installingWorker = registration.installing;
+          if (installingWorker) {
+            installingWorker.onstatechange = () => {
+              if (installingWorker.state === "installed" && navigator.serviceWorker.controller) {
+                // New content is available; force a refresh
+                window.location.reload();
+              }
+            };
+          }
+        };
+      }).catch(console.error);
+    }
+  }, []);
+
+
  // 1. Calculate reading streak.
 useEffect(() => {
   let currentStreak = 0;
