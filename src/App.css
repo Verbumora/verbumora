@@ -232,18 +232,32 @@ button:focus-visible {
 .list-feature-block {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: white;
-  padding: 0.75rem;
+  background-color: #ffffff;
   border-radius: 16px;
-  margin-bottom: 1rem;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   cursor: pointer;
-  border: 1px solid var(--color-border);
-  transition: box-shadow 0.2s;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.list-feature-block:hover {
-  box-shadow: var(--shadow-card);
+.list-feature-block:active {
+  transform: scale(0.98);
+}
+
+.list-feature-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.list-feature-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .list-feature-img {

@@ -18,6 +18,7 @@ import { READING_PLANS } from "./data/readingPlans";
 // ADD after the readingPlans import:
 import { useNotes } from "./hooks/useNotes";
 import { NoteEditor } from "./components/NoteEditor";
+import AddToHomeCard from "./components/AddToHomeCard"; // Adjust path if necessary
 
 type Tab = "home" | "read" | "plans" | "reflect" | "pray";
 
@@ -1308,6 +1309,12 @@ const generateCalendar = (): Array<CalendarDay | null> => {
               )}
             </div>
 
+            <AddToHomeCard />
+            {/* Only shows on screens smaller than 'md' (medium) size */}
+          <div className="block md:hidden">
+  <AddToHomeCard />
+          </div>
+
             <div 
               className="list-feature-block" 
               onClick={() => navigateTo("plans")}
@@ -1316,6 +1323,8 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                 className="list-feature-img" 
                 style={{ backgroundImage: `url(${READING_PLANS[0]?.image || reflectionImage})` }} 
               />
+
+              
               <div className="list-feature-text">
                 <h4>Reading Plans</h4>
                 <p>Find a plan to grow in faith.</p>
