@@ -584,26 +584,30 @@ button:focus-visible {
 .bottom-nav {
   position: fixed;
   bottom: 0;
-  left: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
-  max-width: 100%;
-  margin: 0;
-  height: 72px;
-  background: white;
+  max-width: 600px; /* Matches your app-container */
+  background-color: #ffffff;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 0.4rem 0.25rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
-  border-radius: 24px 24px 0 0;
-  box-shadow: 0 -4px 20px rgba(18, 60, 50, 0.08);
-  border: 1px solid rgba(139, 170, 145, 0.15);
-  border-bottom: none;
-  z-index: 9999;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
+  
+  /* Top rounded corners */
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 16px rgba(18, 60, 50, 0.06);
+  
+  /* Crucial for iPhone: Adds padding at the bottom for the Home Indicator */
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 20px)) 1rem;
+  
+  z-index: 100;
 }
 
+/* Optional: Adjust the bottom padding of your main content 
+   so the nav bar doesn't cover the bottom of the page */
+.main-content {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom, 20px));
+}
 /* =========================================
    HERO SCRIPTURE CARD
    ========================================= */
