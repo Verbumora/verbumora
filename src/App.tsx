@@ -1,6 +1,7 @@
 
 
 import { useCallback, useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
 import {
   BIBLE_TRANSLATIONS,
@@ -3206,6 +3207,7 @@ if (dateKey && noteText) {
           </div>
         </div>
       )}
+      <Analytics />
     </div>
   );
 }
