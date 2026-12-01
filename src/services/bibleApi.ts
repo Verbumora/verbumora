@@ -171,36 +171,19 @@ export async function getBibleVerse(
 
   const params = new URLSearchParams({
     "content-type": "text",
-    "use-org-id": "true",
     "include-notes": "false",
     "include-titles": "false",
     "include-chapter-numbers": "false",
     "include-verse-numbers": "false",
   });
 
-  const passageUrl = `${API_BASE}/${translation.id}/passages/${encodeURIComponent(passageId)}?${params.toString()}`;
+  const url = `${API_BASE}/${translation.id}/passages/${encodeURIComponent(passageId)}?${params.toString()}`;
   
-  let response = await fetch(passageUrl, {
-    headers: {
-      "api-key": API_KEY || "",
-    }
+  const response = await fetch(url, {
+    headers: { "api-key": API_KEY || "" },
   });
-
-  let result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
-
-  // FALLBACK: If the passage endpoint fails with 404 (common with Psalms in NIV),
-  // try the verse endpoint instead.
-  if (!response.ok && response.status === 404) {
-    const verseUrl = `${API_BASE}/${translation.id}/verses/${encodeURIComponent(passageId)}?${params.toString()}`;
-    
-    response = await fetch(verseUrl, {
-      headers: {
-        "api-key": API_KEY || "",
-      }
-    });
-    
-    result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
-  }
+  
+  const result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
 
   if (!response.ok) {
     throw new Error(
@@ -212,7 +195,6 @@ export async function getBibleVerse(
     throw new Error(`No Scripture content returned for ${reference}.`);
   }
 
-  // Text responses can prefix verse text with markers such as [1].
   const cleanText = cleanVerseText(result.data.content);
 
   return {
@@ -277,8 +259,7 @@ function toBibleVerse(
 
 async function fetchSingleVerseDetails(
   translationId: BibleTranslationId,
-  verseId: string,
-  useOrgId: boolean
+  verseId: string
 ): Promise<ApiBibleResponse> {
   const translation = BIBLE_TRANSLATIONS[translationId];
   const params = new URLSearchParams({
@@ -289,13 +270,10 @@ async function fetchSingleVerseDetails(
     "include-verse-numbers": "false",
   });
 
-  if (useOrgId) params.set("use-org-id", "true");
-
   const url = `${API_BASE}/${translation.id}/verses/${encodeURIComponent(verseId)}?${params.toString()}`;
+  
   const response = await fetch(url, {
-    headers: {
-      "api-key": API_KEY || "",
-    }
+    headers: { "api-key": API_KEY || "" },
   });
   
   const result = (await response.json().catch(() => null)) as ApiBibleResponse | null;
@@ -324,11 +302,11 @@ export async function getBibleContext(
 ): Promise<BibleContext> {
   const { firstVerseId, lastVerseId } = getPassageBounds(reference);
 
-  const firstPromise = fetchSingleVerseDetails(translationId, firstVerseId, false);
+  const firstPromise = fetchSingleVerseDetails(translationId, firstVerseId);
   const lastPromise =
     firstVerseId === lastVerseId
       ? firstPromise
-      : fetchSingleVerseDetails(translationId, lastVerseId, false);
+      : fetchSingleVerseDetails(translationId, lastVerseId);
 
   const [firstResult, lastResult] = await Promise.all([firstPromise, lastPromise]);
   const previousCandidate = firstResult.data?.previous?.id;
@@ -344,10 +322,10 @@ export async function getBibleContext(
 
   const [previousResult, nextResult] = await Promise.all([
     previousId
-      ? fetchSingleVerseDetails(translationId, previousId, false)
+      ? fetchSingleVerseDetails(translationId, previousId)
       : Promise.resolve(null),
     nextId
-      ? fetchSingleVerseDetails(translationId, nextId, false)
+      ? fetchSingleVerseDetails(translationId, nextId)
       : Promise.resolve(null),
   ]);
 
