@@ -171,6 +171,7 @@ export async function getBibleVerse(
 
   const params = new URLSearchParams({
     "content-type": "text",
+    "use-org-id": "true",
     "include-notes": "false",
     "include-titles": "false",
     "include-chapter-numbers": "false",
