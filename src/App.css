@@ -583,38 +583,31 @@ button:focus-visible {
 
 .bottom-nav {
   position: fixed;
-  /* Anchor it to the very bottom, accounting for the iPhone swipe bar */
   bottom: 0;
   left: 0;
   right: 0;
-  max-width: 560px;
-  margin: 0 auto;
-  height: 72px; /* Slightly taller to fit the safe area padding */
+  width: 100%;
+  max-width: 100%; 
+  margin: 0;
+  height: 72px;
 
   background: white;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  /* Added safe-area padding at the bottom for newer iPhones */
   padding: 0.4rem 0.25rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
   
-  /* Rounded top corners, flat bottom corners */
   border-radius: 24px 24px 0 0;
-  
-  /* Shadow pointing upward */
   box-shadow: 0 -4px 20px rgba(18, 60, 50, 0.08);
-  
-  /* Border on top and sides, but not the bottom */
   border: 1px solid rgba(139, 170, 145, 0.15);
   border-bottom: none;
-  
-  z-index: 999;
+  z-index: 9999; 
 
-  /* Keep your core fixes for mobile Chrome */
-  overflow-anchor: none;
-  transform: translateZ(0);
-  will-change: transform;
+  /* Fix for the warning: include both standard and webkit */
+  transform: translate3d(0,0,0);
+  -webkit-transform: translate3d(0,0,0); 
 }
+
 
 .nav-item {
   padding: 0.2rem;
