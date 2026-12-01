@@ -1309,7 +1309,6 @@ const generateCalendar = (): Array<CalendarDay | null> => {
               )}
             </div>
 
-            <AddToHomeCard />
             {/* Only shows on screens smaller than 'md' (medium) size */}
           <div className="block md:hidden">
   <AddToHomeCard />
