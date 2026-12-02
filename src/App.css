@@ -196,7 +196,7 @@ button:focus-visible {
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--color-gold);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   font-weight: 700;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55),
                0 1px 3px rgba(0, 0, 0, 0.75);
@@ -615,7 +615,7 @@ button:focus-visible {
 .hero-scripture-card {
   position: relative;
   border-radius: var(--radius-card);
-  overflow: vissible;
+  overflow: visible;
   background-size: cover;
   background-position: center;
   box-shadow: 0 10px 30px rgba(18, 60, 50, 0.2);
@@ -1621,6 +1621,25 @@ button:focus-visible {
 }
 
 @media (max-width: 640px) {
+  .hero-scripture-card {
+    min-height: auto; /* Let the card grow with the text */
+    height: auto;
+    overflow: visible;
+    padding-bottom: 1rem; /* Adds space at the bottom */
+  }
+
+  .hero-overlay {
+    position: relative; /* Change from absolute to relative so it expands */
+    inset: auto;
+    padding: 2.5rem 1.1rem 1.5rem; /* Balanced padding */
+    justify-content: center;
+  }
+
+  .scrollable-content {
+    padding-top: 0;
+    overflow-y: visible; /* Let it scroll with the page, not inside the box */
+  }
+}@media (max-width: 640px) {
   .hero-scripture-card {
     min-height: 420px;   /* was 500px — give some breathing room */
     height: auto;
