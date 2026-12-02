@@ -1,66 +1,60 @@
 import type { DailyReference } from '../types';
 
-export const januaryVerses: DailyReference[] = [
+export const februaryVerses: DailyReference[] = [
   // Day 1
-  { reference: "Lamentations 3:22-23", reflection: "The steadfast love of the Lord never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.", prayer: "Lord, thank You for a fresh start. Fill me with hope and joy as I step into this new year, trusting in Your daily mercies. Amen." },
+  { reference: "1 John 4:19", reflection: "We love because he first loved us. Our ability to love is a response to the love God has already shown us.", prayer: "Lord, Thank You for loving me first. Help me to love others out of the overflow of Your love in my life. Amen." },
   // Day 2
-  { reference: "Isaiah 43:19", reflection: "Behold, I am doing a new thing; now it springs forth, do you not perceive it? I will make a way in the wilderness and rivers in the desert.", prayer: "Father, open my eyes to see the new thing You are doing in my life today. Make a way where there seems to be no way. Amen." },
+  { reference: "1 Corinthians 13:4-7", reflection: "Love is patient and kind; love does not envy or boast; it is not arrogant or rude. It does not insist on its own way; it is not irritable or resentful.", prayer: "Lord, help me to love others today with the qualities of 1 Corinthians 13. Make my love patient, kind, and selfless. Amen." },
   // Day 3
-  { reference: "Philippians 3:13-14", reflection: "Forgetting what lies behind and straining forward to what lies ahead, I press on toward the goal for the prize of the upward call of God in Christ Jesus.", prayer: "Lord, help me to let go of past mistakes and failures. Give me the strength to press forward into the new things You have for me. Amen." },
+  { reference: "John 3:16", reflection: "For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.", prayer: "Father, thank You for loving the world so much that You gave Your only Son. Help me to grasp the depth of Your love today. Amen." },
   // Day 4
-  { reference: "Proverbs 3:5-6", reflection: "Trust in the Lord with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths.", prayer: "Father, help me to trust You with all my heart today. I don't want to lean on my own understanding. Guide my paths this year. Amen." },
+  { reference: "Romans 5:8", reflection: "But God shows his love for us in that while we were still sinners, Christ died for us. We didn't have to clean up first; God loved us in our mess.", prayer: "Jesus, thank You for loving me while I was still a sinner. Help me to love others with that same unconditional grace. Amen." },
   // Day 5
-  { reference: "Psalm 121:1-2", reflection: "I lift up my eyes to the hills. From where does my help come? My help comes from the Lord, who made heaven and earth.", prayer: "Lord, I look to You today. You are the Maker of heaven and earth, and You are my help. Amen." },
+  { reference: "John 13:34", reflection: "A new commandment I give to you, that you love one another: just as I have loved you, you also are to love one another.", prayer: "Father, give me the strength to love others the way You love me. Even the difficult ones. Make my love a reflection of Yours. Amen." },
   // Day 6
-  { reference: "Joshua 1:9", reflection: "Have I not commanded you? Be strong and courageous. Do not be frightened, and do not be dismayed, for the Lord your God is with you wherever you go.", prayer: "Father, help me to be strong and courageous today. I trust that You are with me wherever I go. Amen." },
+  { reference: "1 John 4:7", reflection: "Beloved, let us love one another, for love is from God, and whoever loves has been born of God and knows God.", prayer: "Lord, help me to love others today. Let my love be a reflection of Your love for me. Amen." },
   // Day 7
-  { reference: "Isaiah 41:10", reflection: "Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.", prayer: "Lord, I choose not to fear today because You are with me. Strengthen me and uphold me with Your righteous right hand. Amen." },
+  { reference: "1 John 4:18", reflection: "There is no fear in love, but perfect love casts out fear. Fear has to do with punishment, and whoever fears has not been perfected in love.", prayer: "Father, thank You that Your perfect love casts out all my fear. Help me to rest in Your love today and share it with others. Amen." },
   // Day 8
-  { reference: "Psalm 37:4", reflection: "Delight yourself in the Lord, and he will give you the desires of your heart. When we find our joy in God, He aligns our desires with His.", prayer: "Lord, help me to find my deepest joy in You today. Align my desires with Your will for my life. Amen." },
+  { reference: "Song of Solomon 8:7", reflection: "Many waters cannot quench love, neither can floods drown it. True love is strong, resilient, and unyielding.", prayer: "Lord, thank You for the powerful, unquenchable love You have for us. Help me to cherish the relationships You have placed in my life. Amen." },
   // Day 9
-  { reference: "Romans 8:28", reflection: "And we know that for those who love God all things work together for good, for those who are called according to his purpose.", prayer: "Father, thank You that You are working all things together for my good. Help me to trust Your process, even when I don't understand it. Amen." },
+  { reference: "1 Peter 4:8", reflection: "Above all, keep loving one another earnestly, since love covers a multitude of sins. Earnest love has the power to heal and restore relationships.", prayer: "Lord, help me to love others earnestly today. Let my love cover over offenses and reflect Your grace. Amen." },
   // Day 10
-  { reference: "Jeremiah 29:11", reflection: "For I know the plans I have for you, declares the Lord, plans for welfare and not for evil, to give you a future and a hope.", prayer: "Father, thank You for the plans You have for me. Help me to trust Your future and Your hope for my life. Amen." },
+  { reference: "Colossians 3:14", reflection: "And above all these put on love, which binds everything together in perfect harmony. Love is the glue that holds all other virtues together.", prayer: "Father, help me to put on love today. Let it be the binding force in all my relationships. Amen." },
   // Day 11
-  { reference: "Psalm 16:8", reflection: "I have set the Lord always before me; because he is at my right hand, I shall not be shaken.", prayer: "Lord, keep my eyes fixed on You today. Help me to stand firm because You are holding me. Amen." },
+  { reference: "Ephesians 4:2", reflection: "With all humility and gentleness, with patience, bearing with one another in love. These qualities are essential for maintaining unity.", prayer: "Father, help me to be humble, gentle, and patient today. Let my love for others be evident in my actions. Amen." },
   // Day 12
-  { reference: "Psalm 118:24", reflection: "This is the day that the Lord has made; let us rejoice and be glad in it. Every day is a gift from God, and we choose to rejoice.", prayer: "Lord, thank You for this day. Help me to find joy in Your presence and to live this day to the fullest for You. Amen." },
+  { reference: "Proverbs 17:17", reflection: "A friend loves at all times, and a brother is born for adversity. True friendship is a gift that stands the test of time.", prayer: "Lord, thank You for the friends You have placed in my life. Help me to be a loyal, loving friend to others today. Amen." },
   // Day 13
-  { reference: "2 Corinthians 5:7", reflection: "For we walk by faith, not by sight. We don't need to see the whole path to take the next step; we just need to trust the One who leads us.", prayer: "Lord, help me to walk by faith today. When I can't see what's ahead, help me to trust in Your guidance. Amen." },
-  // Day 14
-  { reference: "Psalm 27:1", reflection: "The Lord is my light and my salvation; whom shall I fear? The Lord is the stronghold of my life; of whom shall I be afraid?", prayer: "Lord, You are my light and my salvation. Whom shall I fear? Help me to trust You completely today. Amen." },
+  { reference: "John 15:13", reflection: "Greater love has no one than this, that someone lay down his life for his friends. Sacrificial love is the highest form of love.", prayer: "Jesus, thank You for laying down Your life for me. Help me to sacrificially love those around me today. Amen." },
+  // Day 14 (Valentine's Day)
+  { reference: "1 Corinthians 13:13", reflection: "So now faith, hope, and love abide, these three; but the greatest of these is love. Love is the foundation of our faith and the greatest gift we can offer.", prayer: "Father, help me to build my life on faith, hope, and love today. Let love be the driving force behind everything I do. Amen." },
   // Day 15
-  { reference: "Psalm 46:1", reflection: "God is our refuge and strength, a very present help in trouble. We have a safe place to run to when life gets hard.", prayer: "Lord, thank You for being my refuge today. When I am overwhelmed, help me run to You. Amen." },
+  { reference: "Romans 12:10", reflection: "Love one another with brotherly affection. Outdo one another in showing honor. We should actively look for ways to honor others.", prayer: "Lord, help me to show genuine honor to others today. Let my words and actions build them up. Amen." },
   // Day 16
-  { reference: "Isaiah 40:31", reflection: "But they who wait for the Lord shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary.", prayer: "Father, I am waiting on You today. Renew my strength so I can run without growing weary. Amen." },
+  { reference: "1 Thessalonians 3:12", reflection: "And may the Lord make you increase and abound in love for one another and for all, as we do for you.", prayer: "Father, increase my capacity to love today. Help me to abound in love for my family, friends, and even strangers. Amen." },
   // Day 17
-  { reference: "Psalm 34:18", reflection: "The Lord is close to the brokenhearted and saves those who are crushed in spirit. When we feel crushed, He is nearer than we think.", prayer: "Father, Thank You for being near to me when I am hurting. Please bring healing and comfort to my heart today. Amen." },
+  { reference: "Ephesians 5:2", reflection: "And walk in love, as Christ loved us and gave himself up for us, a fragrant offering and sacrifice to God.", prayer: "Lord, help me to walk in love today. Let my life be a fragrant offering to You as I serve others. Amen." },
   // Day 18
-  { reference: "Psalm 55:22", reflection: "Cast your burden on the Lord, and he will sustain you; he will never permit the righteous to be moved.", prayer: "Lord, I cast my burdens on You today. Thank You for sustaining me and never letting me fall. Amen." },
+  { reference: "1 John 3:18", reflection: "Little children, let us not love in word or talk but in deed and in truth. Love must be shown through actions, not just spoken words.", prayer: "Father, help me to show love through my actions today. Let my deeds match my words. Amen." },
   // Day 19
-  { reference: "Matthew 11:28", reflection: "Come to me, all who labor and are heavy laden, and I will give you rest. The invitation to rest is for the depths of our souls.", prayer: "Jesus, I am tired. I bring my heavy burdens to You today. Replace my exhaustion with Your gentle rest. Amen." },
+  { reference: "Matthew 5:44", reflection: "Loving your enemies is the ultimate sign of spiritual maturity. It shows that you are relying on God's grace, not your own anger.", prayer: "Lord, help me pray for those who hurt me. Give me the supernatural ability to love people who are hard to love. Amen." },
   // Day 20
-  { reference: "Psalm 62:8", reflection: "Trust in him at all times, O people; pour out your heart before him; God is a refuge for us.", prayer: "Lord, I pour out my heart to You today. Thank You for being a safe refuge for me. Amen." },
+  { reference: "Romans 13:8", reflection: "Owe no one anything, except to love each other, for the one who loves another has fulfilled the law. Love is the ultimate debt we owe each other.", prayer: "Lord, help me to love others today. Let love be the guiding principle of my interactions. Amen." },
   // Day 21
-  { reference: "Hebrews 11:1", reflection: "Now faith is the assurance of things hoped for, the conviction of things not seen. Faith is trusting in God's promises even when we can't see them.", prayer: "Father, strengthen my faith today. Help me to trust in Your promises even when I can't see the outcome. Amen." },
+  { reference: "Psalm 133:1", reflection: "How good and pleasant it is when God's people live together in unity! Unity among believers is a beautiful reflection of God's character.", prayer: "Lord, help me to pursue unity today. Let my words and actions bring people together, not tear them apart. Amen." },
   // Day 22
-  { reference: "Psalm 16:11", reflection: "You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore.", prayer: "Father, thank You that true joy isn't found in my circumstances but in Your presence. Let me dwell there today. Amen." },
+  { reference: "Philippians 2:3", reflection: "Do nothing from selfish ambition or conceit, but in humility count others more significant than yourselves. True humility puts others first.", prayer: "Father, help me to be humble today. Give me the strength to consider others more significant than myself. Amen." },
   // Day 23
-  { reference: "Psalm 37:23", reflection: "The steps of a man are established by the Lord, when he delights in his way. We can trust God to order our steps.", prayer: "Lord, thank You for directing my steps today. Help me to walk in the way You have planned for me. Amen." },
+  { reference: "1 Corinthians 16:14", reflection: "Let all that you do be done in love. Love should be the motivation for every action and every decision.", prayer: "Father, help me to do everything in love today. Let my words, thoughts, and actions be motivated by Your love. Amen." },
   // Day 24
-  { reference: "Colossians 3:23", reflection: "Whatever you do, work heartily, as for the Lord and not for men. Our work is ultimately an offering to God.", prayer: "Father, help me to work heartily today. Let my efforts be done with excellence and a heart to please You. Amen." },
+  { reference: "Colossians 3:13", reflection: "Bearing with one another and, if one has a complaint against another, forgiving each other; as the Lord has forgiven you, so you also must forgive.", prayer: "Lord, help me to forgive others today. Remind me of the great debt You forgave me, so I can extend that grace to others. Amen." },
   // Day 25
-  { reference: "Psalm 90:17", reflection: "Let the favor of the Lord our God be upon us, and establish the work of our hands upon us; yes, establish the work of our hands!", prayer: "Lord, let Your favor rest upon me today. Establish the work of my hands for Your glory. Amen." },
+  { reference: "Ephesians 4:32", reflection: "Be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you. Our forgiveness of others should mirror God's forgiveness of us.", prayer: "Father, help me to be kind and tenderhearted today. Give me the grace to forgive others just as You have forgiven me. Amen." },
   // Day 26
-  { reference: "James 1:5", reflection: "If any of you lacks wisdom, let him ask God, who gives generously to all without reproach, and it will be given him.", prayer: "Lord, I need wisdom today. Thank You for promising to give it generously when I ask. Guide my decisions. Amen." },
+  { reference: "Galatians 5:13", reflection: "For you were called to freedom, brothers. Only do not use your freedom as an opportunity for the flesh, but through love serve one another.", prayer: "Father, help me to use my freedom to serve others today. Let my actions be motivated by love and not selfishness. Amen." },
   // Day 27
-  { reference: "Proverbs 16:3", reflection: "Commit your work to the Lord, and your plans will be established. When we hand over our plans to God, He directs them.", prayer: "Father, I commit all my plans and work to You today. Guide me and establish what I do. Amen." },
+  { reference: "1 Peter 1:22", reflection: "Having purified your souls by your obedience to the truth for a sincere brotherly love, love one another earnestly from a pure heart.", prayer: "Lord, help me to love others earnestly from a pure heart today. Purify my motives and let Your love flow through me. Amen." },
   // Day 28
-  { reference: "Psalm 20:4", reflection: "May he grant you your heart's desire and fulfill all your plans! We can bring our desires to God, trusting Him to guide them.", prayer: "Lord, I bring my desires to You today. Fulfill the plans that align with Your will for my life. Amen." },
-  // Day 29
-  { reference: "2 Timothy 1:7", reflection: "For God gave us a spirit not of fear but of power and love and self-control.", prayer: "Lord, thank You for giving me a spirit of power, love, and self-control. Help me to overcome fear today. Amen." },
-  // Day 30
-  { reference: "Psalm 143:8", reflection: "Let me hear in the morning of your steadfast love, for in you I trust. Make me know the way I should go, for to you I lift up my soul.", prayer: "Lord, let me hear of Your love this morning. Show me the way I should go, for my soul is lifted up to You. Amen." },
-  // Day 31
-  { reference: "Psalm 31:24", reflection: "Be strong, and let your heart take courage, all you who wait for the Lord!", prayer: "Lord, strengthen my heart today. Help me to wait for You with courage and trust in Your faithfulness. Amen." }
+  { reference: "Psalm 136:1", reflection: "Give thanks to the Lord, for he is good, for his steadfast love endures forever. The refrain of our lives should be gratitude for His enduring love.", prayer: "Father, thank You for Your steadfast love. Let my life be a continuous act of thanksgiving. Amen." }
 ];
