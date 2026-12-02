@@ -1,17 +1,21 @@
 import type { DailyReference } from '../types';
 
-// 1. IMPORT YOUR MONTHS HERE // ...
+// 1. IMPORT YOUR MONTHS HERE
 import { januaryVerses } from './january';
-import { marchVerses } from './march';
 
+
+// ...
 import { decemberVerses } from './december';
 import { februaryVerses } from './february';
+import { marchVerses } from './march';
+import { aprilVerses } from './april';
 
 // 2. MAP THEM TO THEIR MONTH NUMBER
 const monthArrays: Record<number, DailyReference[]> = {
   1: januaryVerses,
   2: februaryVerses,
   3: marchVerses,
+  4: aprilVerses,
   12: decemberVerses
 };
 
