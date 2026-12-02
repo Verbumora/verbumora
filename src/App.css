@@ -615,13 +615,13 @@ button:focus-visible {
 .hero-scripture-card {
   position: relative;
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow: vissible;
   background-size: cover;
   background-position: center;
   box-shadow: 0 10px 30px rgba(18, 60, 50, 0.2);
   margin-bottom: 2rem;
-  height: 480px;
-  min-height: 500px;
+  height: auto;
+  min-height: 480px;
   display: flex;
   flex-direction: column;
 }
@@ -670,10 +670,11 @@ button:focus-visible {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   overflow-y: auto;
   padding: 10px;
+  padding-top: 1.5rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -1236,6 +1237,8 @@ button:focus-visible {
   .app-container {
     padding: env(safe-area-inset-top, 1rem) 1rem
       calc(120px + env(safe-area-inset-bottom, 0px));
+
+
   }
 
   .main-content {
@@ -1272,6 +1275,14 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
   }
+
+  .scripture-text,
+  .hero-overlay .scripture-text,
+  .scripture-ref {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
 
   .plan-hero-card {
     height: 280px;
@@ -1607,4 +1618,12 @@ button:focus-visible {
 
 .displayed-note-card:hover {
   border-color: var(--color-forest);
+}
+
+@media (max-width: 640px) {
+  .hero-scripture-card {
+    min-height: 420px;   /* was 500px — give some breathing room */
+    height: auto;
+    overflow: visible;
+  }
 }
