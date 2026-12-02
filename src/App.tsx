@@ -65,6 +65,27 @@ interface CalendarDay {
   hasSaved: boolean;
 }
 
+// Helper to perfectly format quotes
+const formatVerseText = (text: string | undefined) => {
+  if (!text) return "";
+  
+  let cleanText = text.trim();
+  
+  // If the text starts with a quote, remove it
+  if (cleanText.startsWith('"') || cleanText.startsWith('“')) {
+    cleanText = cleanText.substring(1);
+  }
+  
+  // If the text ends with a quote, remove it
+  if (cleanText.endsWith('"') || cleanText.endsWith('”')) {
+    cleanText = cleanText.slice(0, -1);
+  }
+  
+  // Return with perfect quotes
+  return `“${cleanText.trim()}”`;
+};
+
+
 function App() {
   const [now, setNow] = useState<Date>(new Date());
   const [viewingDate, setViewingDate] = useState<Date | null>(null);
@@ -882,14 +903,30 @@ useEffect(() => {
 
       // 4. Prepare the Text
       ctx.fillStyle = textColor;
-      let textToDraw =
-        type === "read"
-          ? `“${verseToShare?.text.trim() || reference}”`
-          : customText || (type === "pray" ? prayer : reflection);
+      
+      let rawText = verseToShare?.text.trim() || reference;
+      
+      // Only add quotes if the text doesn't already start and end with quotes
+      if (!rawText.startsWith("“") && !rawText.startsWith('"')) {
+        rawText = `“${rawText}”`;
+      }
+
+      let textToDraw = "";
+
+      if (type === "read") {
+        textToDraw = formatVerseText(verseToShare?.text || reference);
+      } else {
+        textToDraw = customText || (type === "pray" ? prayer : reflection);
+      }
+
 
       // Truncate if it's extremely long to prevent it from breaking the layout
       if (textToDraw.length > 450) {
-        textToDraw = textToDraw.substring(0, 430).trim() + '...”';
+        // If we truncate, we need to make sure we don't leave an open quote
+        textToDraw = textToDraw.substring(0, 430).trim();
+        if (!textToDraw.endsWith("”") && !textToDraw.endsWith('"')) {
+           textToDraw += '...”';
+        }
       }
 
       // 5. Dynamic Font Sizing (shrinks if text is long)
@@ -1013,24 +1050,38 @@ useEffect(() => {
     if (!modalShareData?.dataUrl) return;
 
     try {
+      // Convert base64 to blob
       const res = await fetch(modalShareData.dataUrl);
       const blob = await res.blob();
+      
+      // Create a proper file object
       const file = new File([blob], `verbumora-${modalShareData.type}.jpg`, {
         type: "image/jpeg",
       });
 
-      await navigator.share({
-        files: [file],
-        title: "Verbumora",
-        text: "A moment with God.",
-      });
+      // Check if the browser supports sharing files
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "Verbumora",
+          text: "A moment with God.",
+        });
+      } else {
+        // Fallback for browsers that don't support file sharing
+        await navigator.share({
+          title: "Verbumora",
+          text: "A moment with God.",
+          url: window.location.href, // Share the link if file fails
+        });
+      }
       setShowShareModal(false);
     } catch (shareErr) {
       if (shareErr instanceof Error && shareErr.name === "AbortError") return;
       console.warn("Native share failed:", shareErr);
-      alert(
-        "This browser can't share images directly. Try the Download button instead."
-      );
+      
+      // If it fails, automatically trigger the download fallback
+      alert("Direct sharing isn't supported on this device right now. The image will be downloaded so you can share it from your photos.");
+      await executeDownload();
     }
   };
 
@@ -1240,7 +1291,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                   </p>
                 ) : (
                   <div className="scrollable-content">
-                    <p className="scripture-text">“{verse?.text.trim()}”</p>
+                    <p className="scripture-text">{formatVerseText(verse?.text)}</p>
                     <p className="scripture-ref">
                       {reference} <span className="dot">•</span>{" "}
                       {BIBLE_TRANSLATIONS[selectedTranslation].abbreviation}
@@ -1490,7 +1541,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                   <div className="hero-overlay">
                     {loadingPlan ? <p className="status-text" style={{ color: "var(--color-cream)" }}>Loading...</p> : planError ? <p className="status-text" style={{ color: "var(--color-cream)" }}>{planError}</p> : (
                       <div className="scrollable-content">
-                        <p className="scripture-text">“{planVerse?.text.trim()}”</p>
+                        <p className="scripture-text">{formatVerseText(planVerse?.text)}</p>
                         <p className="scripture-ref">— {planVerse?.reference}</p>
                       </div>
                     )}
@@ -1660,14 +1711,9 @@ const generateCalendar = (): Array<CalendarDay | null> => {
               ) : (
                 <>
                   <div className="reading-divider" />
-                  <p className="reading-scripture-text">
-                    “{verse?.text.trim()}”
-                  </p>
-                  {verse?.copyright && (
-                    <p className="scripture-copyright reading-copyright">
-                      {verse.copyright}
-                    </p>
-                  )}
+                 <p className="reading-scripture-text">
+                  {formatVerseText(verse?.text)}
+                </p>
                 </>
               )}
 
