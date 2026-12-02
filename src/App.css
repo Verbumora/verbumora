@@ -1646,3 +1646,71 @@ button:focus-visible {
     overflow: visible;
   }
 }
+
+/* Container for the card being exported */
+.share-card-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* or 4/5 for Instagram */
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes top to top, bottom to bottom */
+  padding: 30px 20px;
+}
+
+/* The dark gradient overlay */
+.share-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+  z-index: 1;
+}
+
+/* Content wrapper (needs to be above overlay) */
+.share-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center; /* Centers the verse vertically */
+  text-align: center;
+  gap: 20px; /* Adds space between Verse and Header */
+}
+
+/* The Verse Text */
+.share-card-verse {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  line-height: 1.5;
+  color: white;
+  margin: 0;
+}
+
+/* The Bottom Section (Brand + Reference) */
+.share-card-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* Space between brand name, tagline, and reference */
+}
+
+.share-card-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: white;
+}
+
+.share-card-ref {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-gold);
+  letter-spacing: 1px;
+}
