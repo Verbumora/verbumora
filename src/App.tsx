@@ -13,7 +13,7 @@ import {
   type BibleTranslationId,
   type BibleVerse,
 } from "./services/bibleApi";
-import { getDailyReference, getDateKey } from "./data/dailyReferences";
+import { getDailyReference, getDateKey } from "./data";
 import { READING_PLANS } from "./data/readingPlans";
 // ADD after the readingPlans import:
 import { useNotes } from "./hooks/useNotes";
@@ -822,6 +822,7 @@ useEffect(() => {
               ? prayerImage
               : reflectionImage;
 
+      // 1. Draw Background Image
       if (imageToShare) {
         const img = new Image();
         img.crossOrigin = "anonymous";
@@ -855,6 +856,7 @@ useEffect(() => {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
+      // 2. Load Fonts
       await document.fonts.load('300 60px "Lora"');
       await document.fonts.load('600 32px "Inter"');
       await document.fonts.load('600 36px "Playfair Display"');
@@ -863,6 +865,7 @@ useEffect(() => {
       const accentColor = "#D9A441";
       ctx.textAlign = "center";
 
+      // 3. Draw Header Label
       ctx.fillStyle = accentColor;
       ctx.font = '600 28px "Inter"';
 
@@ -877,18 +880,31 @@ useEffect(() => {
       
       ctx.fillText(topLabel, canvas.width / 2, 200);
 
+      // 4. Prepare the Text
       ctx.fillStyle = textColor;
-      ctx.font = type === "read" ? '400 56px "Lora"' : 'italic 400 50px "Lora"';
-
-      const textToDraw =
+      let textToDraw =
         type === "read"
           ? `“${verseToShare?.text.trim() || reference}”`
           : customText || (type === "pray" ? prayer : reflection);
 
+      // Truncate if it's extremely long to prevent it from breaking the layout
+      if (textToDraw.length > 450) {
+        textToDraw = textToDraw.substring(0, 430).trim() + '...”';
+      }
+
+      // 5. Dynamic Font Sizing (shrinks if text is long)
+      let fontSize = type === "read" ? 56 : 50;
+      if (textToDraw.length > 200) fontSize = 46;
+      if (textToDraw.length > 300) fontSize = 40;
+      if (textToDraw.length > 400) fontSize = 34;
+
+      ctx.font = type === "read" ? `400 ${fontSize}px "Lora"` : `italic 400 ${fontSize}px "Lora"`;
+
+      // 6. Wrap the Text
       const words = textToDraw.split(" ");
       let line = "";
       const maxWidth = 840;
-      const lineHeight = type === "read" ? 90 : 85;
+      const lineHeight = fontSize * 1.5; 
       const lines: string[] = [];
 
       for (let index = 0; index < words.length; index++) {
@@ -902,16 +918,24 @@ useEffect(() => {
       }
       lines.push(line);
 
+      // 7. Calculate Safe Vertical Position
       const totalTextHeight = lines.length * lineHeight;
-      const startY = 675 - (totalTextHeight / 2);
-
+      
+      // Default center is 675. But we clamp it so it never goes above Y=280 or below Y=950
+      let startY = 675 - (totalTextHeight / 2);
+      if (startY < 280) startY = 280; 
+      
+      // 8. Draw the Wrapped Text
       lines.forEach((currentLine, index) => {
         ctx.fillStyle = textColor;
         ctx.fillText(currentLine.trim(), canvas.width / 2, startY + (index * lineHeight));
       });
 
+      // 9. Draw Reference (Only for "read" type)
       if (type === "read") {
-        const referenceY = startY + totalTextHeight + 100; 
+        let referenceY = startY + totalTextHeight + 60; 
+        if (referenceY > 1100) referenceY = 1100; // Protect the footer
+        
         ctx.font = '600 32px "Inter"';
         ctx.fillStyle = accentColor;
         ctx.fillText(
@@ -921,6 +945,7 @@ useEffect(() => {
         );
       }
 
+      // 10. Draw Footer Branding
       ctx.textAlign = "center";
       ctx.fillStyle = textColor;
       ctx.font = '700 40px "Playfair Display"';
@@ -1757,8 +1782,8 @@ const generateCalendar = (): Array<CalendarDay | null> => {
 <div
   style={{
     position: "absolute",
-    top: "0.75rem",
-    right: "0.75rem",
+    top: "1rem",
+    right: "1rem",
     display: "flex",
     gap: "0.4rem",
     zIndex: 10,

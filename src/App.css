@@ -192,14 +192,16 @@ button:focus-visible {
 
 .card-label {
   display: block;
-  font-size: 1.2rem;
+  font-size: 1rem;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--color-gold);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   font-weight: 700;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55),
-               0 1px 3px rgba(0, 0, 0, 0.75);
+  /* Strong shadow to guarantee visibility over the photo */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9);
+  z-index: 5;
+  position: relative;
 }
 
 .scripture-text {
@@ -1713,4 +1715,75 @@ button:focus-visible {
   font-weight: bold;
   color: var(--color-gold);
   letter-spacing: 1px;
+}
+
+/* =========================================
+   FINAL MOBILE FIXES FOR HERO CARDS
+   ========================================= */
+@media (max-width: 640px) {
+  /* Fixes the broken split background and allows long text */
+  .hero-scripture-card {
+    min-height: 420px;
+    height: auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Fixes the Plan Cards (like 7 Days of Peace) from cutting off text */
+  .plan-hero-card {
+    min-height: 320px; /* Give it enough room for long verses */
+    height: auto;
+  }
+
+  /* Restores the dark gradient overlay covering the WHOLE image */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 4.5rem 1.1rem 1.5rem; /* Top padding ensures text doesn't hit the save/share buttons */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+      to bottom,
+      rgba(18, 60, 50, 0.4) 0%,
+      rgba(18, 60, 50, 0.85) 100%
+    ); /* Darkens the image so text is readable */
+  }
+
+  .plan-hero-card .hero-overlay {
+    padding: 1.5rem;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Make the text bigger and readable */
+  .hero-overlay .scripture-text {
+    font-size: 1.25rem; 
+    line-height: 1.5;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .plan-hero-card .scripture-text {
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  /* Ensure text wraps properly and doesn't overflow */
+  .scripture-text,
+  .hero-overlay .scripture-text,
+  .scripture-ref {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  /* Allow scrollable content to just flow naturally */
+  .scrollable-content {
+    padding-top: 0;
+    overflow-y: visible;
+  }
 }
