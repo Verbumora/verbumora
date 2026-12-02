@@ -8,8 +8,61 @@ export interface DailyReference {
   prayer: string;
 }
 
+// -------------------------------------------------------------------------
+// 1. SPECIFIC DATES (Christmas & New Year)
+// -------------------------------------------------------------------------
+const specialDates: Record<string, DailyReference> = {
+  "12-25": {
+    reference: "Luke 2:11",
+    reflection: "For unto you is born this day in the city of David a Savior, who is Christ the Lord. Today we celebrate the greatest gift ever given.",
+    prayer: "Father, thank You for the ultimate gift of Your Son, Jesus. May my heart be filled with awe and gratitude today as I celebrate His birth. Amen."
+  },
+  "12-30": {
+    reference: "Isaiah 43:19",
+    reflection: "Behold, I am doing a new thing; now it springs forth, do you not perceive it? I will make a way in the wilderness and rivers in the desert.",
+    prayer: "Lord, as this year comes to a close, help me to release the past. Open my eyes to the new things You are doing in my life. Amen."
+  },
+  "12-31": {
+    reference: "Psalm 90:12",
+    reflection: "So teach us to number our days that we may get a heart of wisdom. Another year has passed; let us reflect on Your faithfulness and look forward with wisdom.",
+    prayer: "Father, thank You for Your faithfulness throughout this year. Teach me to live wisely and purposefully in the days ahead. Amen."
+  },
+  "01-01": {
+    reference: "Lamentations 3:22-23",
+    reflection: "The steadfast love of the Lord never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.",
+    prayer: "Lord, thank You for a fresh start. Fill me with hope and joy as I step into this new year, trusting in Your daily mercies. Amen."
+  }
+};
+
+// -------------------------------------------------------------------------
+// 2. DECEMBER CHRISTMAS COLLECTION
+// -------------------------------------------------------------------------
+const decemberChristmasVerses: DailyReference[] = [
+  { reference: "John 3:16", reflection: "The true meaning of Christmas is that God didn't just tolerate us; He gave His absolute best—His Son—to bring us back to Himself.", prayer: "Father, thank You for the incredible gift of Your Son. Help me live today in the freedom and love You purchased for me on that first Christmas. Amen." },
+  { reference: "Luke 2:10-11", reflection: "The birth of Jesus was the ultimate breaking news—a message of great joy for all people, not just the powerful, but for the forgotten and the weary.", prayer: "Lord, fill my heart with the joy of my salvation today. Remind me that You are my Savior and my King, born in a manger for me. Amen." },
+  { reference: "Luke 2:14", reflection: "The angels declared peace on earth. This peace isn't just an absence of war; it's a deep harmony between God and humanity through the birth of Christ.", prayer: "God, let Your peace rule in my heart today. Help me be an instrument of that peace in my family and community this Christmas. Amen." },
+  { reference: "Isaiah 9:6", reflection: "For to us a child is born, to us a son is given; and the government shall be upon his shoulder, and his name shall be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.", prayer: "Father, thank You for the gift of Jesus. Help me to lean on Him as my Wonderful Counselor and rest in Him as my Prince of Peace today. Amen." },
+  { reference: "Matthew 1:20-21", reflection: "Joseph was told not to fear. The birth of Jesus was a divine rescue mission. He came to save His people from their sins.", prayer: "Lord, thank You for sending Jesus to be my Savior. Help me to trust Your plan, even when it looks different than I expected. Amen." },
+  { reference: "Isaiah 7:14", reflection: "The virgin will conceive and give birth to a son, and will call him Immanuel. Christmas is the story of God coming to be with us.", prayer: "Father, thank You that You are Immanuel—God with us. When I feel lonely or overwhelmed today, remind me that You are right here beside me. Amen." },
+  { reference: "Micah 5:2", reflection: "The prophet foretold that the Messiah would come from tiny Bethlehem. God often uses the small and humble to do the most extraordinary things.", prayer: "Lord, help me to see the beauty in humility today. Use me, even in my smallness, to bring glory to Your name. Amen." },
+  { reference: "Luke 1:30-33", reflection: "The angel told Mary not to be afraid. She was chosen for a purpose that would change the world forever.", prayer: "Father, thank You for the obedience of Mary. Give me the courage to say 'yes' to Your will for my life today, even when it feels uncertain. Amen." },
+  { reference: "Luke 1:37", reflection: "Nothing is impossible for God. When our human logic says 'no way,' God's divine power says 'watch this.'", prayer: "Father, I bring You the things that feel impossible today. Help me to trust that You are the God of miracles. Amen." },
+  { reference: "Galatians 4:4-5", reflection: "But when the fullness of time had come, God sent forth his Son, born of woman, born under the law, to redeem those who were under the law, so that we might receive adoption as sons.", prayer: "Father, thank You for sending Jesus at the exact right time. Help me to live as Your adopted child today. Amen." },
+  { reference: "Isaiah 40:3", reflection: "A voice cries: 'In the wilderness prepare the way of the Lord.' Advent is about preparing our hearts to receive the King.", prayer: "Lord, help me to clear the clutter in my heart today. Prepare my heart to receive You more fully this Christmas season. Amen." },
+  { reference: "Matthew 2:1-2", reflection: "The wise men came from the East asking, 'Where is he who has been born king of the Jews?' They sought Him with great expectation.", prayer: "Father, give me the heart of the wise men—a heart that seeks You above all else. Help me to find You in my day-to-day life. Amen." },
+  { reference: "Matthew 2:10-11", reflection: "When the wise men saw the star, they rejoiced exceedingly with great joy. They fell down and worshipped Him, offering their treasures.", prayer: "Lord, I rejoice today because of You. I offer my life, my time, and my resources to You. You are worthy of all my worship. Amen." },
+  { reference: "1 Peter 1:3", reflection: "According to his great mercy, he has caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead.", prayer: "Father, thank You for the living hope I have through Jesus. Help me to live in that hope today. Amen." },
+  { reference: "Romans 5:8", reflection: "God shows his love for us in that while we were still sinners, Christ died for us. The manger points to the cross.", prayer: "Jesus, thank You for loving me while I was still a sinner. Help me to love others with that same unconditional grace this Christmas. Amen." },
+  { reference: "2 Corinthians 5:17", reflection: "If anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.", prayer: "Father, thank You for making me a new creation in Christ. Help me to leave my old self behind and walk in the newness of life. Amen." },
+  { reference: "1 John 4:9", reflection: "In this the love of God was made manifest among us, that God sent his only Son into the world, so that we might live through him.", prayer: "Father, Thank You for demonstrating Your love by sending Jesus. Help me to live through Him today. Amen." },
+  { reference: "1 John 4:19", reflection: "We love because he first loved us. Our ability to love is a response to the love God has already shown us through His Son.", prayer: "Lord, Thank You for loving me first. Help me to love others out of the overflow of Your love in my life. Amen." }
+];
+
+// -------------------------------------------------------------------------
+// 3. MASTER VERSE LIST (Your Original 300+ Verses)
+// -------------------------------------------------------------------------
 const masterVerseList: DailyReference[] = [
-  { reference: "John 3:16", reflection: "God didn't just tolerate us; He gave His absolute best—His Son—to bring us back to Himself.", prayer: "Father, thank You for the incredible gift of Your Son. Help me live today in the freedom and love You purchased for me. Amen." },
+    { reference: "John 3:16", reflection: "God didn't just tolerate us; He gave His absolute best—His Son—to bring us back to Himself.", prayer: "Father, thank You for the incredible gift of Your Son. Help me live today in the freedom and love You purchased for me. Amen." },
   { reference: "John 14:6", reflection: "In a world full of confusing paths and shifting truths, Jesus stands as the singular, unmoving way to the Father.", prayer: "Jesus, You are the way, the truth, and the life. When I feel lost today, anchor my soul in Your reality. Amen." },
   { reference: "John 14:27", reflection: "The peace Jesus gives isn't dependent on a quiet house or a good day. It's a supernatural peace that holds us steady in the storm.", prayer: "Prince of Peace, quiet the noise in my mind today. I trade my anxiety for Your peace that surpasses all understanding. Amen." },
   { reference: "John 15:5", reflection: "A branch can't produce fruit by trying harder; it only produces fruit by staying connected to the vine.", prayer: "Jesus, keep me deeply rooted in You today. Apart from You, I can do nothing. Let my life reflect Your goodness. Amen." },
@@ -349,16 +402,36 @@ function getDayOfYear(date: Date): number {
   return Math.floor((current - start) / 86400000);
 }
 
+function getMonthDayKey(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${month}-${day}`;
+}
+
 export function getDailyReference(date: Date = new Date()): DailyReference {
   const year = date.getFullYear();
+  const month = date.getMonth() + 1; // 1-12
+  const day = date.getDate();
+  const monthDayKey = getMonthDayKey(date);
   const dayIndex = getDayOfYear(date);
 
+  // 1. Hardcoded special dates (Christmas + New Year)
+  if (specialDates[monthDayKey]) {
+    return specialDates[monthDayKey];
+  }
+
+  // 2. December 1-24 & 26-29: curated Christmas list
+  if (month === 12 && ((day >= 1 && day <= 24) || (day >= 26 && day <= 29))) {
+    const christmasSchedule = seededShuffle(decemberChristmasVerses, year);
+    return christmasSchedule[dayIndex % christmasSchedule.length];
+  }
+
+  // 3. All other days: shuffle the master list
   const yearlySchedule = seededShuffle(masterVerseList, year);
   const safeIndex = dayIndex % yearlySchedule.length;
 
-  // If for some reason the index is empty, fallback safely
-  return yearlySchedule[safeIndex] || { 
-    reference: "Psalm 118:24", 
+  return yearlySchedule[safeIndex] || {
+    reference: "Psalm 118:24",
     reflection: "This is the day the Lord has made; let us rejoice and be glad in it.",
     prayer: "Father, Thank You for the gift of today. Help me to find joy in Your presence. Amen."
   };
