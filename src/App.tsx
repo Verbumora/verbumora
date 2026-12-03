@@ -1098,37 +1098,46 @@ const executeNativeShare = async () => {
           text: modalShareData.text,
           url: window.location.href,
         });
+        setShowShareModal(false);
       } else {
         alert("Sharing is not supported on this browser.");
       }
-      setShowShareModal(false);
       return;
     }
 
-    // 2. Image sharing (Convert Base64 to File)
-    const res = await fetch(modalShareData.dataUrl);
-    const blob = await res.blob();
+    // 2. Manually convert Base64 to Blob (Fixes iOS empty share sheet glitch)
+    const base64Data = modalShareData.dataUrl.split(',')[1];
+    const byteCharacters = atob(base64Data);
+    const byteArrays = [];
+
+    for (let offset = 0; offset < byteCharacters.length; offset += 512) {
+      const slice = byteCharacters.slice(offset, offset + 512);
+      const byteNumbers = new Array(slice.length);
+      for (let i = 0; i < slice.length; i++) {
+        byteNumbers[i] = slice.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      byteArrays.push(byteArray);
+    }
+
+    const blob = new Blob(byteArrays, { type: 'image/jpeg' });
     const file = new File([blob], `verbumora-${modalShareData.type}.jpg`, {
-      type: "image/jpeg",
+      type: 'image/jpeg',
     });
 
     // 3. Check if the device supports sharing files
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
-        files: [file], // ONLY pass the file. Do not pass URL or text.
+        files: [file], // ONLY pass the file
       });
       setShowShareModal(false);
     } else {
-      // Fallback for devices that can't share files natively
       throw new Error("File sharing not supported");
     }
   } catch (shareErr) {
-    // Ignore user canceling the share sheet
     if (shareErr instanceof Error && shareErr.name === "AbortError") return;
     
     console.warn("Native share failed:", shareErr);
-    
-    // If it fails, automatically download the image
     alert(
       "Direct sharing isn't supported on this device right now. The image will be downloaded so you can share it from your photos."
     );
