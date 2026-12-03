@@ -2126,30 +2126,6 @@ const generateCalendar = (): Array<CalendarDay | null> => {
         </button>
 
         <button
-          onClick={() => navigateTo("plans")}
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "transparent",
-            border: "none",
-            outline: "none",
-            cursor: "pointer",
-            padding: "0.25rem",
-            gap: "0.2rem",
-            color: activeTab === "plans" ? "var(--color-forest)" : "var(--color-sage)",
-            fontFamily: "var(--font-body)",
-            fontSize: "0.65rem",
-            fontWeight: 500,
-            WebkitTapHighlightColor: "transparent"
-          }}
-        >
-          <span style={{ fontSize: "1.3rem", lineHeight: "1" }}>🗓️</span>
-          <span>Plans</span>
-        </button>
-
-        <button
           onClick={() => navigateTo("reflect")}
           style={{
             display: "flex",
@@ -2196,6 +2172,30 @@ const generateCalendar = (): Array<CalendarDay | null> => {
           <span style={{ fontSize: "1.3rem", lineHeight: "1" }}>🙏</span>
           <span>Pray</span>
         </button>
+        <button
+          onClick={() => navigateTo("plans")}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "transparent",
+            border: "none",
+            outline: "none",
+            cursor: "pointer",
+            padding: "0.25rem",
+            gap: "0.2rem",
+            color: activeTab === "plans" ? "var(--color-forest)" : "var(--color-sage)",
+            fontFamily: "var(--font-body)",
+            fontSize: "0.65rem",
+            fontWeight: 500,
+            WebkitTapHighlightColor: "transparent"
+          }}
+        >
+          <span style={{ fontSize: "1.3rem", lineHeight: "1" }}>🗓️</span>
+          <span>Plans</span>
+        </button>
+
       </nav>
 
 {/* Settings Modal */}
