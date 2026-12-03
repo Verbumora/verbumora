@@ -614,6 +614,7 @@ useEffect(() => {
   useEffect(() => {
     pruneOldCache();
 
+    // Run a check every 10 seconds so we don't miss the minute
     const id = window.setInterval(() => {
       const currentNow = new Date();
       setNow(currentNow);
@@ -621,16 +622,26 @@ useEffect(() => {
       const currentTime = `${String(currentNow.getHours()).padStart(2, "0")}:${String(
         currentNow.getMinutes()
       ).padStart(2, "0")}`;
+      
       const savedTime = localStorage.getItem("verbumora-reminder");
 
+      // Check if it's time and we have permission
       if (
         savedTime === currentTime &&
         "Notification" in window &&
         Notification.permission === "granted"
       ) {
+        // Create a unique key for THIS specific day and time
+        const todayDateString = currentNow.toDateString(); 
+        const notificationKey = `${savedTime}-${todayDateString}`;
         const lastNotif = localStorage.getItem("verbumora-last-notif");
 
-        if (lastNotif !== `${currentTime}-${currentNow.getDate()}`) {
+        // Only fire if we haven't fired for this exact time today
+        if (lastNotif !== notificationKey) {
+          
+          // Mark as fired IMMEDIATELY to prevent double-firing
+          localStorage.setItem("verbumora-last-notif", notificationKey);
+
           if ("serviceWorker" in navigator) {
             navigator.serviceWorker.ready.then((registration) => {
               registration.showNotification("Verbumora", {
@@ -638,16 +649,24 @@ useEffect(() => {
                 icon: "/logo.png",
                 badge: "/logo.png",
               });
+            }).catch((err) => {
+              console.error("Service Worker not ready:", err);
+              // Fallback to standard notification
+              new Notification("Verbumora", {
+                body: "Your daily scripture is ready. Take a moment with God.",
+                icon: "/logo.png",
+              });
+            });
+          } else {
+            // Fallback for browsers without Service Worker
+            new Notification("Verbumora", {
+              body: "Your daily scripture is ready. Take a moment with God.",
+              icon: "/logo.png",
             });
           }
-
-          localStorage.setItem(
-            "verbumora-last-notif",
-            `${currentTime}-${currentNow.getDate()}`
-          );
         }
       }
-    }, 60_000);
+    }, 10_000); // Check every 10 seconds instead of 60
 
     return () => window.clearInterval(id);
   }, []);

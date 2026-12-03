@@ -13,6 +13,47 @@ export interface ReadingPlan {
 }
 
 export const READING_PLANS: ReadingPlan[] = [
+  // --- PLAN 1: PSALM 23 (Moved to top) ---
+  {
+    id: "psalm23",
+    title: "6 Days of Psalm 23",
+    description: "Walk through the Shepherd's Psalm one verse at a time, alongside the voices of John, Isaiah, Ezekiel, and Peter.",
+    image: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=80",
+    days: [
+      {
+        reference: "Psalms 23:1",
+        reflection: "“The LORD is my shepherd; I shall not want.” David begins not with a doctrine but with a relationship — “my shepherd.” Jesus takes up that same title in John 10:11, and He does not merely tend the sheep; He lays down His life for them. When the Shepherd is the Good Shepherd, want loses its power over us.",
+        prayer: "Good Shepherd, thank You for claiming me as Your own. Teach me to trust that with You I have everything I truly need. Amen."
+      },
+      {
+        reference: "Psalms 23:2",
+        reflection: "“He makes me lie down in green pastures. He leads me beside still waters.” A shepherd knows that sheep will not rest if they are anxious, hungry, or afraid. Isaiah 40:11 shows us the same Shepherd — He gathers the lambs in His arms and gently leads those that are with young. Rest is not a reward for good behavior; it is the gift of a Shepherd who knows what we need before we ask.",
+        prayer: "Tender Shepherd, quiet my restless heart today. Lead me to the green pastures and still waters You have prepared, and help me to receive Your rest as a gift. Amen."
+      },
+      {
+        reference: "Psalms 23:3",
+        reflection: "“He restores my soul. He leads me in paths of righteousness for His name's sake.” The Shepherd does not simply point the way; He walks ahead of us. Ezekiel 34:11-12 promises that God Himself will search for His sheep and rescue them from every place where they have been scattered. Restoration is not something we achieve — it is something the Shepherd does for His own name's sake.",
+        prayer: "Searching Shepherd, find me in the places I have wandered. Restore my soul and lead me in the paths of righteousness, not for my glory but for Yours. Amen."
+      },
+      {
+        reference: "Psalms 23:4",
+        reflection: "“Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me; Your rod and Your staff, they comfort me.” Notice the shift from “He” to “You.” In the valley, the Shepherd is not a distant idea — He is a present Person. Ezekiel 34:11-12 again: “I Myself will search for My sheep and will seek them out.” The rod and staff are not weapons against us; they are the Shepherd's tools of protection and rescue.",
+        prayer: "Shepherd who walks with me, thank You that I never go through the valley alone. Your presence is my comfort, Your rod and staff my peace. Amen."
+      },
+      {
+        reference: "Psalms 23:5",
+        reflection: "“You prepare a table before me in the presence of my enemies; You anoint my head with oil; my cup overflows.” In 1 Peter 2:25 we were “like sheep going astray,” but Peter says “now you have returned to the Shepherd and Overseer of your souls.” The One who searches for the lost does not scold them when they return — He prepares a feast and anoints them with oil. Grace is not merely forgiveness; it is abundance.",
+        prayer: "Returning Shepherd, thank You that You do not merely accept me back — You honor me. Fill my cup until it overflows with Your goodness. Amen."
+      },
+      {
+        reference: "Psalms 23:6",
+        reflection: "“Surely goodness and mercy shall follow me all the days of my life, and I shall dwell in the house of the LORD forever.” The word “follow” is the Hebrew verb radaph — it means to pursue, to chase down. Goodness and mercy are not trailing politely behind us; they are hunting us down every day of our lives. And the destination is not just a place — it is the Shepherd Himself, whose voice Jesus says His sheep will hear and follow (John 10:11, 27-28).",
+        prayer: "Good Shepherd, thank You that Your goodness and mercy chase me all my days. Let me dwell in Your house and hear Your voice forever. Amen."
+      }
+    ]
+  },
+
+  // --- PLAN 2: PEACE ---
   {
     id: "peace",
     title: "7 Days of Peace",
@@ -56,11 +97,13 @@ export const READING_PLANS: ReadingPlan[] = [
       }
     ]
   },
+
+  // --- PLAN 3: FAITH ---
   {
     id: "faith",
     title: "14 Days of Faith",
     description: "Build your trust in God and step out in bold faith.",
-    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
     days: [
       {
         reference: "Hebrews 11:1",
@@ -125,7 +168,7 @@ export const READING_PLANS: ReadingPlan[] = [
       {
         reference: "1 Peter 1:8-9",
         reflection: "Even though we haven't seen Jesus, we love Him and believe in Him. This faith brings us joy and the salvation of our souls.",
-        prayer: "Father, thank You for the joy of loving Jesus. Help me to live in the hope of my salvation today. Amen."
+        prayer: "Father, Thank You for the joy of loving Jesus. Help me to live in the hope of my salvation today. Amen."
       },
       {
         reference: "2 Timothy 4:7",
@@ -134,11 +177,13 @@ export const READING_PLANS: ReadingPlan[] = [
       }
     ]
   },
+
+  // --- PLAN 4: HOPE ---
   {
     id: "hope",
     title: "30 Days of Hope",
     description: "Anchor your soul in the promises of God and find hope for every tomorrow.",
-    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+    image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80",
     days: [
       {
         reference: "Jeremiah 29:11",
@@ -283,50 +328,12 @@ export const READING_PLANS: ReadingPlan[] = [
       {
         reference: "Psalms 13:5",
         reflection: "We can trust in God's unfailing love and rejoice in His salvation, even in the darkest of times.",
-        prayer: "Father, thank You for Your unfailing love. Help me to trust in You and rejoice in Your salvation. Amen."
+        prayer: "Father, Thank You for Your unfailing love. Help me to trust in You and rejoice in Your salvation. Amen."
       },
       {
         reference: "Hebrews 6:11",
         reflection: "We are called to diligently seek God and show the same earnestness to have the full assurance of hope until the end.",
         prayer: "Lord, help me to diligently seek You today. Strengthen my hope and give me the full assurance that comes from You. Amen."
-      }
-    ]
-  },
-  {
-    id: "psalm23",
-    title: "6 Days of Psalm 23",
-    description: "Walk through the Shepherd's Psalm one verse at a time, alongside the voices of John, Isaiah, Ezekiel, and Peter.",
-    image: "https://images.unsplash.com/photo-1598883785173-a6a938f95c8c?auto=format&fit=crop&w=1000&q=80",
-    days: [
-      {
-        reference: "Psalms 23:1",
-        reflection: "“The LORD is my shepherd; I shall not want.” David begins not with a doctrine but with a relationship — “my shepherd.” Jesus takes up that same title in John 10:11, and He does not merely tend the sheep; He lays down His life for them. When the Shepherd is the Good Shepherd, want loses its power over us.",
-        prayer: "Good Shepherd, thank You for claiming me as Your own. Teach me to trust that with You I have everything I truly need. Amen."
-      },
-      {
-        reference: "Psalms 23:2",
-        reflection: "“He makes me lie down in green pastures. He leads me beside still waters.” A shepherd knows that sheep will not rest if they are anxious, hungry, or afraid. Isaiah 40:11 shows us the same Shepherd — He gathers the lambs in His arms and gently leads those that are with young. Rest is not a reward for good behavior; it is the gift of a Shepherd who knows what we need before we ask.",
-        prayer: "Tender Shepherd, quiet my restless heart today. Lead me to the green pastures and still waters You have prepared, and help me to receive Your rest as a gift. Amen."
-      },
-      {
-        reference: "Psalms 23:3",
-        reflection: "“He restores my soul. He leads me in paths of righteousness for His name's sake.” The Shepherd does not simply point the way; He walks ahead of us. Ezekiel 34:11-12 promises that God Himself will search for His sheep and rescue them from every place where they have been scattered. Restoration is not something we achieve — it is something the Shepherd does for His own name's sake.",
-        prayer: "Searching Shepherd, find me in the places I have wandered. Restore my soul and lead me in the paths of righteousness, not for my glory but for Yours. Amen."
-      },
-      {
-        reference: "Psalms 23:4",
-        reflection: "“Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me; Your rod and Your staff, they comfort me.” Notice the shift from “He” to “You.” In the valley, the Shepherd is not a distant idea — He is a present Person. Ezekiel 34:11-12 again: “I Myself will search for My sheep and will seek them out.” The rod and staff are not weapons against us; they are the Shepherd's tools of protection and rescue.",
-        prayer: "Shepherd who walks with me, thank You that I never go through the valley alone. Your presence is my comfort, Your rod and staff my peace. Amen."
-      },
-      {
-        reference: "Psalms 23:5",
-        reflection: "“You prepare a table before me in the presence of my enemies; You anoint my head with oil; my cup overflows.” In 1 Peter 2:25 we were “like sheep going astray,” but Peter says “now you have returned to the Shepherd and Overseer of your souls.” The One who searches for the lost does not scold them when they return — He prepares a feast and anoints them with oil. Grace is not merely forgiveness; it is abundance.",
-        prayer: "Returning Shepherd, thank You that You do not merely accept me back — You honor me. Fill my cup until it overflows with Your goodness. Amen."
-      },
-      {
-        reference: "Psalms 23:6",
-        reflection: "“Surely goodness and mercy shall follow me all the days of my life, and I shall dwell in the house of the LORD forever.” The word “follow” is the Hebrew verb radaph — it means to pursue, to chase down. Goodness and mercy are not trailing politely behind us; they are hunting us down every day of our lives. And the destination is not just a place — it is the Shepherd Himself, whose voice Jesus says His sheep will hear and follow (John 10:11, 27-28).",
-        prayer: "Good Shepherd, thank You that Your goodness and mercy chase me all my days. Let me dwell in Your house and hear Your voice forever. Amen."
       }
     ]
   }
