@@ -862,39 +862,54 @@ useEffect(() => {
               ? prayerImage
               : reflectionImage;
 
-      // 1. Draw Background Image
-      if (imageToShare) {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.src = imageToShare;
+// 1. Draw Background Image
+if (imageToShare) {
+  try {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = imageToShare;
 
-        await new Promise<void>((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = () => reject(new Error("Unable to load share image."));
-        });
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error("Unable to load share image."));
+      // safety timeout so it never hangs forever
+      setTimeout(() => reject(new Error("Image load timeout")), 8000);
+    });
 
-        const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
-        const imageWidth = img.width * scale;
-        const imageHeight = img.height * scale;
+    const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+    const imageWidth = img.width * scale;
+    const imageHeight = img.height * scale;
 
-        ctx.drawImage(
-          img,
-          (canvas.width - imageWidth) / 2,
-          (canvas.height - imageHeight) / 2,
-          imageWidth,
-          imageHeight
-        );
+    ctx.drawImage(
+      img,
+      (canvas.width - imageWidth) / 2,
+      (canvas.height - imageHeight) / 2,
+      imageWidth,
+      imageHeight
+    );
 
-        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        gradient.addColorStop(0, "rgba(10, 35, 29, 0.65)");
-        gradient.addColorStop(0.45, "rgba(10, 35, 29, 0.78)");
-        gradient.addColorStop(1, "rgba(10, 35, 29, 0.92)");
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      } else {
-        ctx.fillStyle = "#D9A441";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, "rgba(10, 35, 29, 0.65)");
+    gradient.addColorStop(0.45, "rgba(10, 35, 29, 0.78)");
+    gradient.addColorStop(1, "rgba(10, 35, 29, 0.92)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  } catch (imgErr) {
+    // Fallback: solid forest background so the card still renders
+    console.warn("Share image failed to load, using solid background:", imgErr);
+    ctx.fillStyle = "#0A231D";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // subtle gradient for depth
+    const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    g.addColorStop(0, "rgba(10,35,29,0.9)");
+    g.addColorStop(1, "rgba(10,35,29,1)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+} else {
+  ctx.fillStyle = "#D9A441";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
 
       // 2. Load Fonts
       await document.fonts.load('300 60px "Lora"');
@@ -1015,7 +1030,12 @@ useEffect(() => {
       ctx.font = '400 18px "Inter"';
       ctx.fillText("Grow closer to God Through His Word and Prayer", canvas.width / 2, canvas.height - 60);
 
+      try {
       return canvas.toDataURL("image/jpeg", 0.95);
+    }  catch (taintErr) {
+      console.error("Canvas tainted, retrying without image:", taintErr);
+     return await generateShareImage(type, customVerse, customText, null, historicalDateLabel);
+    }
     } catch (err) {
       console.error("Error generating image:", err);
       return null;
@@ -1023,46 +1043,47 @@ useEffect(() => {
   };
 
   // Opens the Share Modal (replaces the old direct share)
-  const handleShare = async (
-    type: "read" | "pray" | "reflect",
-    customVerse?: BibleVerse,
-    customText?: string,
-    customImage?: string | null,
-    historicalDateLabel?: string
-  ) => {
-    setIsSharing(true);
+const handleShare = async (
+  type: "read" | "pray" | "reflect",
+  customVerse?: BibleVerse,
+  customText?: string,
+  customImage?: string | null,
+  historicalDateLabel?: string
+) => {
+  setIsSharing(true);
+  try {
+    let dataUrl: string | null =
+      type === "read" ? readShareData
+      : type === "pray" ? prayShareData
+      : reflectShareData;
 
-    try {
-      let dataUrl: string | null =
-        type === "read"
-          ? readShareData
-          : type === "pray"
-            ? prayShareData
-            : reflectShareData;
-
-      if (!dataUrl || customVerse || customText || historicalDateLabel) {
-        dataUrl = await generateShareImage(
-          type,
-          customVerse,
-          customText,
-          customImage,
-          historicalDateLabel
-        );
-      }
-
-      setModalShareData({
-        type,
-        dataUrl,
-        text: customText || (type === "pray" ? prayer : reflection),
-        reference: customVerse?.reference || verse?.reference,
-      });
-      setShowShareModal(true);
-    } catch (error) {
-      console.log("Share image generation failed", error);
-    } finally {
-      setIsSharing(false);
+    if (!dataUrl || customVerse || customText || historicalDateLabel) {
+      dataUrl = await generateShareImage(
+        type, customVerse, customText, customImage, historicalDateLabel
+      );
     }
-  };
+
+    // If generation still failed, force a solid-color fallback
+    if (!dataUrl) {
+      dataUrl = await generateShareImage(
+        type, customVerse, customText, null, historicalDateLabel
+      );
+    }
+
+    setModalShareData({
+      type,
+      dataUrl: dataUrl || null,
+      text: customText || (type === "pray" ? prayer : reflection),
+      reference: customVerse?.reference || verse?.reference,
+    });
+    setShowShareModal(true);
+  } catch (error) {
+    console.error("Share image generation failed:", error);
+    alert("Something went wrong while creating the share image. Please try again.");
+  } finally {
+    setIsSharing(false);
+  }
+};
 
   // Native share (best for Instagram Stories/Posts on mobile)
   const executeNativeShare = async () => {
@@ -2903,7 +2924,7 @@ if (dateKey && noteText) {
             </div>
 
             <div style={{ padding: "1rem", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-              {modalShareData?.dataUrl && (
+              {modalShareData?.dataUrl ? (
                 <div
                   style={{
                     width: "100%",
@@ -2917,6 +2938,22 @@ if (dateKey && noteText) {
                     alt="Share preview"
                     style={{ width: "100%", display: "block" }}
                   />
+                </div>
+              ) : (
+                <div
+                  style={{
+                    width: "100%",
+                    padding: "1.5rem",
+                    borderRadius: "12px",
+                    background: "var(--color-forest)",
+                    color: "var(--color-cream)",
+                    textAlign: "center",
+                    fontSize: "1rem",
+                    fontStyle: "italic",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {modalShareData?.text}
                 </div>
               )}
 
