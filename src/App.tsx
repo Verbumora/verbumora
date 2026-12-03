@@ -1086,44 +1086,55 @@ const handleShare = async (
 };
 
   // Native share (best for Instagram Stories/Posts on mobile)
-  const executeNativeShare = async () => {
-    if (!modalShareData?.dataUrl) return;
+const executeNativeShare = async () => {
+  if (!modalShareData) return;
 
-    try {
-      // Convert base64 to blob
-      const res = await fetch(modalShareData.dataUrl);
-      const blob = await res.blob();
-      
-      // Create a proper file object
-      const file = new File([blob], `verbumora-${modalShareData.type}.jpg`, {
-        type: "image/jpeg",
-      });
-
-      // Check if the browser supports sharing files
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+  try {
+    // 1. Text-only fallback if there is no image
+    if (!modalShareData.dataUrl) {
+      if (navigator.share) {
         await navigator.share({
-          files: [file],
           title: "Verbumora",
-          text: "A moment with God.",
+          text: modalShareData.text,
+          url: window.location.href,
         });
       } else {
-        // Fallback for browsers that don't support file sharing
-        await navigator.share({
-          title: "Verbumora",
-          text: "A moment with God.",
-          url: window.location.href, // Share the link if file fails
-        });
+        alert("Sharing is not supported on this browser.");
       }
       setShowShareModal(false);
-    } catch (shareErr) {
-      if (shareErr instanceof Error && shareErr.name === "AbortError") return;
-      console.warn("Native share failed:", shareErr);
-      
-      // If it fails, automatically trigger the download fallback
-      alert("Direct sharing isn't supported on this device right now. The image will be downloaded so you can share it from your photos.");
-      await executeDownload();
+      return;
     }
-  };
+
+    // 2. Image sharing (Convert Base64 to File)
+    const res = await fetch(modalShareData.dataUrl);
+    const blob = await res.blob();
+    const file = new File([blob], `verbumora-${modalShareData.type}.jpg`, {
+      type: "image/jpeg",
+    });
+
+    // 3. Check if the device supports sharing files
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file], // ONLY pass the file. Do not pass URL or text.
+      });
+      setShowShareModal(false);
+    } else {
+      // Fallback for devices that can't share files natively
+      throw new Error("File sharing not supported");
+    }
+  } catch (shareErr) {
+    // Ignore user canceling the share sheet
+    if (shareErr instanceof Error && shareErr.name === "AbortError") return;
+    
+    console.warn("Native share failed:", shareErr);
+    
+    // If it fails, automatically download the image
+    alert(
+      "Direct sharing isn't supported on this device right now. The image will be downloaded so you can share it from your photos."
+    );
+    await executeDownload();
+  }
+};
 
   // Facebook: share a branded link (no blank tab, no popup blocker)
   const executeFacebookShare = () => {
