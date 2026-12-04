@@ -215,11 +215,6 @@ const openNoteEditor = (dk: string) => {
       : hours < 18
         ? "Good afternoon!"
         : "Good evening!";
-  const formattedDate = displayDate.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
 
   // --- Helper to scroll to top when navigating ---
   const navigateTo = (tab: Tab) => {
@@ -1320,9 +1315,39 @@ const generateCalendar = (): Array<CalendarDay | null> => {
           <section className="view-section fade-in">
           <div className="greeting-area">
             <h2>{greeting}</h2>
-            <p className="date-text">{formattedDate}</p>
+            
+            {/* THE NEW SIDE-BY-SIDE DATE & THEME */}
+            <div style={{ 
+              display: "flex", 
+              alignItems: "baseline",
+              flexWrap: "wrap", 
+              gap: "0.5rem", 
+              marginTop: "0.25rem",
+              marginBottom: "0.5rem"
+            }}>
+              <span style={{ 
+                color: "var(--text-muted)",
+                fontSize: "0.95rem",
+                fontWeight: 500
+              }}>
+                {displayDate.toLocaleDateString("en-US", { month: "long", day: "numeric" })}
+              </span>
+              
+              <span style={{ color: "var(--color-sage)", fontWeight: 300 }}>—</span>
+              
+              <span style={{ 
+                color: "var(--color-gold)", 
+                fontSize: "1.05rem", 
+                fontFamily: "var(--font-scripture)",
+                fontWeight: 900,
+                fontStyle: "bold italic"
+              }}>
+                {getDailyReference(displayDate).theme || "Today's Scripture"}
+              </span>
+            </div>
+
             {streak > 0 && (
-              <p className="streak-line">
+              <p className="streak-line" style={{ marginTop: "0.5rem" }}>
                 🔥 {streak} day{streak === 1 ? "" : "s"} in a row
               </p>
             )}

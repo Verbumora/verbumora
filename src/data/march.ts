@@ -1,66 +1,221 @@
 import type { DailyReference } from '../types';
 
 export const marchVerses: DailyReference[] = [
-  // Day 1 (Renewal)
-  { reference: "2 Corinthians 5:17", reflection: "Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.", prayer: "Father, thank You for making me a new creation in Christ. Help me to leave my old self behind and walk in the newness of life. Amen." },
+  // Day 1
+  { 
+    theme: "A New Heart",
+    reference: "Ezekiel 36:26", 
+    reflection: "And I will give you a new heart, and a new spirit I will put within you. And I will remove the heart of stone from your flesh and give you a heart of flesh. A heart of stone is numb to God—it doesn't feel conviction, doesn't move with compassion, doesn't respond to truth. But God promises to replace stone with flesh. He doesn't just soften your heart; He gives you a brand-new one. That's the renewal only God can bring.", 
+    prayer: "Lord, thank You for giving me a new heart and a new spirit. Soften my heart today to receive Your truth and love. Amen." 
+  },
   // Day 2
-  { reference: "Romans 12:2", reflection: "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God.", prayer: "Lord, help me to not be conformed to the world. Renew my mind today so I can know Your good, acceptable, and perfect will. Amen." },
+  { 
+    theme: "Transformed by Renewal",
+    reference: "Romans 12:2", 
+    reflection: "Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God. The world is constantly pressing you into its mold—through screens, culture, and comparison. But God offers transformation from the inside out. Renewal of the mind is not a one-time event; it's a daily surrender. Let God rewire your thinking today.", 
+    prayer: "Lord, help me to not be conformed to the world. Renew my mind today so I can know Your good, acceptable, and perfect will. Amen." 
+  },
   // Day 3
-  { reference: "Isaiah 40:31", reflection: "But they who wait for the Lord shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary.", prayer: "Father, I am waiting on You today. Renew my strength so I can run without growing weary. Amen." },
+  { 
+    theme: "Washed and Renewed",
+    reference: "Titus 3:5", 
+    reflection: "He saved us, not because of works done by us in righteousness, but according to his own mercy, by the washing of regeneration and renewal of the Holy Spirit. Here's the scandal of grace: you were not saved because you deserved it. You were saved because God is merciful. The washing of regeneration and renewal is entirely His work—not a reward for your good behavior. Rest in that today.", 
+    prayer: "Father, thank You for Your mercy and for the renewal of the Holy Spirit in my life. Help me to walk in that grace today. Amen." 
+  },
   // Day 4
-  { reference: "Psalm 51:10", reflection: "Create in me a clean heart, O God, and renew a right spirit within me. We can't clean up our own hearts; we need God to do a supernatural work of renewal in us.", prayer: "Father, please cleanse my heart today. Renew a right spirit within me and make me whole. Amen." },
+  { 
+    theme: "The Fruit of the Spirit",
+    reference: "Galatians 5:22-23", 
+    reflection: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control; against such things there is no law. You can't manufacture the fruit of the Spirit any more than a branch can produce fruit by trying harder. Fruit comes from connection to the vine. Stay connected to Jesus, and the fruit will grow naturally.", 
+    prayer: "Lord, let the fruit of Your Spirit grow in my life today. I want to exhibit love, joy, peace, and all the other fruits in my interactions. Amen." 
+  },
   // Day 5
-  { reference: "Ezekiel 36:26", reflection: "And I will give you a new heart, and a new spirit I will put within you. And I will remove the heart of stone from your flesh and give you a heart of flesh.", prayer: "Lord, thank You for giving me a new heart and a new spirit. Soften my heart today to receive Your truth and love. Amen." },
+  { 
+    theme: "Abiding in the Vine",
+    reference: "John 15:5", 
+    reflection: "I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing. Notice the word 'abide'—it means to remain, to stay, to make your home. Many believers visit Jesus on Sundays but don't abide in Him daily. Fruitfulness is not about striving harder; it's about staying closer.", 
+    prayer: "Jesus, keep me deeply rooted in You today. Apart from You, I can do nothing. Let my life reflect Your goodness. Amen." 
+  },
   // Day 6
-  { reference: "Titus 3:5", reflection: "He saved us, not because of works done by us in righteousness, but according to his own mercy, by the washing of regeneration and renewal of the Holy Spirit.", prayer: "Father, thank You for Your mercy and for the renewal of the Holy Spirit in my life. Help me to walk in that grace today. Amen." },
+  { 
+    theme: "Growing in Grace",
+    reference: "2 Peter 3:18", 
+    reflection: "But grow in the grace and knowledge of our Lord and Savior Jesus Christ. To him be the glory both now and to the day of eternity. Growth is not optional for the believer—it's the natural evidence of spiritual life. But notice what we grow in: grace and knowledge. Not just information about Jesus, but intimacy with Him. To know Him more is to love Him more.", 
+    prayer: "Lord, help me to grow in Your grace and knowledge today. Let my life be a continuous journey of becoming more like You. Amen." 
+  },
   // Day 7
-  { reference: "Lamentations 3:22-23", reflection: "The steadfast love of the Lord never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.", prayer: "Lord, thank You for Your mercies that are new every morning. Thank You for Your great faithfulness to me. Amen." },
+  { 
+    theme: "Laying Aside Every Weight",
+    reference: "Hebrews 12:1-2", 
+    reflection: "Let us also lay aside every weight, and sin which clings so closely, and let us run with endurance the race that is set before us, looking to Jesus. Notice the distinction: weights and sins. Some things aren't sinful, but they weigh you down and slow you down. The question is not just 'Is this sin?' but 'Does this help me run?' Fix your eyes on Jesus—not on the crowd, not on the obstacles, just Jesus.", 
+    prayer: "Lord, help me to lay aside the weights and sins that hinder me today. Fix my eyes on Jesus as I run with endurance. Amen." 
+  },
   // Day 8
-  { reference: "Psalm 119:105", reflection: "Your word is a lamp for my feet, a light on my path. The Word is not a floodlight for the whole journey, but a lamp for the next step.", prayer: "Lord, light my path today. Help me to trust You one step at a time as I follow Your Word. Amen." },
-  // Day 9 (Spiritual Growth)
-  { reference: "Philippians 1:6", reflection: "And I am sure of this, that he who began a good work in you will bring it to completion at the day of Jesus Christ. God isn't finished with you yet.", prayer: "Lord, thank You for the good work You have started in me. Help me to trust that You will bring it to completion. Amen." },
+  { 
+    theme: "Joy in Trials",
+    reference: "James 1:2-4", 
+    reflection: "Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness. Joy in trials is not pretending the pain isn't real—it's seeing the purpose beyond the pain. God doesn't waste your suffering. He uses it to produce steadfastness, maturity, and completeness. Your trial has a destination: a stronger faith.", 
+    prayer: "Father, help me to find joy in my trials today, knowing that You are producing steadfastness and maturity in me. Amen." 
+  },
+  // Day 9
+  { 
+    theme: "Speaking Truth in Love",
+    reference: "Ephesians 4:15", 
+    reflection: "Rather, speaking the truth in love, we are to grow up in every way into him who is the head, into Christ. Truth without love is harsh; love without truth is hollow. Maturity is holding both together. We are called to grow up 'in every way'—not just in knowledge, not just in emotion, but in Christlikeness.", 
+    prayer: "Lord, help me to speak the truth in love today. Let my words be honest, but always full of grace. Amen." 
+  },
   // Day 10
-  { reference: "Colossians 2:6-7", reflection: "Therefore, as you received Christ Jesus the Lord, so walk in him, rooted and built up in him and established in the faith, just as you were taught, abounding in thanksgiving.", prayer: "Father, help me to be rooted and built up in Christ today. Overflow with thanksgiving as I grow in my faith. Amen." },
+  { 
+    theme: "A Clean Heart",
+    reference: "Psalm 51:10", 
+    reflection: "Create in me a clean heart, O God, and renew a right spirit within me. We can't clean up our own hearts—no amount of willpower or good behavior can do it. David knew this. He didn't ask God to help him clean his heart; he asked God to create a new one. Renewal is not self-improvement; it's a supernatural work of God.", 
+    prayer: "Father, please cleanse my heart today. Renew a right spirit within me and make me whole. Amen." 
+  },
   // Day 11
-  { reference: "Galatians 5:22-23", reflection: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control; against such things there is no law.", prayer: "Lord, let the fruit of Your Spirit grow in my life today. I want to exhibit love, joy, peace, and all the other fruits in my interactions. Amen." },
+  { 
+    theme: "The God Who Restores",
+    reference: "Joel 2:25", 
+    reflection: "I will restore to you the years that the swarming locust has eaten. Years lost to failure. Years lost to pain. Years lost to sin. God promises to restore what the locusts have eaten. He doesn't just forgive—He restores. He doesn't just heal—He rebuilds. Whatever has been eaten away in your life, God can restore it.", 
+    prayer: "Father, thank You for being a God of restoration. Restore the years that have been lost in my life. Amen." 
+  },
   // Day 12
-  { reference: "John 15:5", reflection: "I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.", prayer: "Jesus, keep me deeply rooted in You today. Apart from You, I can do nothing. Let my life reflect Your goodness. Amen." },
+  { 
+    theme: "A Living Hope",
+    reference: "1 Peter 1:3", 
+    reflection: "According to his great mercy, he has caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead. The world offers hope that dies—hope in people, in circumstances, in luck. But the resurrection gives us a living hope—a hope that has been tested by death and came out the other side.", 
+    prayer: "Father, thank You for the living hope I have through the resurrection of Jesus. Help me to live in that hope today. Amen." 
+  },
   // Day 13
-  { reference: "2 Peter 3:18", reflection: "But grow in the grace and knowledge of our Lord and Savior Jesus Christ. To him be the glory both now and to the day of eternity.", prayer: "Lord, help me to grow in Your grace and knowledge today. Let my life be a continuous journey of learning and becoming more like You. Amen." },
+  { 
+    theme: "Springs of Living Water",
+    reference: "John 4:14", 
+    reflection: "But whoever drinks of the water that I will give him will never be thirsty again. The water that I will give him will become in him a spring of water welling up to eternal life. Jesus offers more than a drink—He offers a spring. Not a one-time refreshment, but an endless source. If you've been thirsty, come to the well that never runs dry.", 
+    prayer: "Jesus, thank You for the living water You offer. Fill me with Your Spirit today and let it overflow to others. Amen." 
+  },
   // Day 14
-  { reference: "Hebrews 12:1-2", reflection: "Let us also lay aside every weight, and sin which clings so closely, and let us run with endurance the race that is set before us, looking to Jesus.", prayer: "Lord, help me to lay aside the weights and sins that hinder me today. Fix my eyes on Jesus as I run my race with endurance. Amen." },
+  { 
+    theme: "New Every Morning",
+    reference: "Lamentations 3:22-23", 
+    reflection: "The steadfast love of the Lord never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness. Yesterday's failure doesn't disqualify you from today's mercy. Every morning, God shows up with fresh compassion. You don't have to earn it—it's already waiting for you.", 
+    prayer: "Lord, thank You for Your mercies that are new every morning. Thank You for Your great faithfulness to me. Amen." 
+  },
   // Day 15
-  { reference: "James 1:2-4", reflection: "Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness.", prayer: "Father, help me to find joy in my trials today, knowing that You are producing steadfastness and maturity in me. Amen." },
+  { 
+    theme: "The God of All Grace",
+    reference: "1 Peter 5:10", 
+    reflection: "And after you have suffered a little while, the God of all grace, who has called you to his eternal glory in Christ, will himself restore, confirm, strengthen, and establish you. Notice the four verbs: restore, confirm, strengthen, establish. God doesn't just patch you up—He rebuilds you. He doesn't just comfort you—He establishes you. The suffering is temporary; the grace is eternal.", 
+    prayer: "Father, thank You for being the God of all grace. Restore, confirm, strengthen, and establish me today. Amen." 
+  },
   // Day 16
-  { reference: "Ephesians 4:15", reflection: "Rather, speaking the truth in love, we are to grow up in every way into him who is the head, into Christ.", prayer: "Lord, help me to speak the truth in love today. Let my words be honest, but always full of grace, so I can grow in Christ. Amen." },
-  // Day 17 (Preparation for Easter)
-  { reference: "Romans 5:8", reflection: "But God shows his love for us in that while we were still sinners, Christ died for us. We didn't have to clean up first; God loved us in our mess.", prayer: "Jesus, thank You for loving me while I was still a sinner. Help me to love others with that same unconditional grace. Amen." },
+  { 
+    theme: "A Heart of Flesh",
+    reference: "Psalm 34:18", 
+    reflection: "The Lord is close to the brokenhearted and saves those who are crushed in spirit. When you feel crushed, it's easy to believe God has moved away. But the truth is the opposite—He moves closer. The brokenhearted are not forgotten; they are His special concern.", 
+    prayer: "Father, thank You for being near to me when I am hurting. Bring healing and comfort to my heart today. Amen." 
+  },
+  // Day 17
+  { 
+    theme: "The Path of Life",
+    reference: "Psalm 16:11", 
+    reflection: "You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore. The world offers counterfeit joys—entertainment, achievement, approval—all of which run dry. But in God's presence is fullness of joy. Not a taste, not a sample—fullness.", 
+    prayer: "Father, thank You that true joy isn't found in my circumstances but in Your presence. Let me dwell there today. Amen." 
+  },
   // Day 18
-  { reference: "Isaiah 53:5", reflection: "But he was pierced for our transgressions; he was crushed for our iniquities; upon him was the chastisement that brought us peace.", prayer: "Jesus, thank You for taking my punishment. Thank You for the peace I have with God because of Your sacrifice. Amen." },
+  { 
+    theme: "Rest for Your Soul",
+    reference: "Matthew 11:28-30", 
+    reflection: "Come to me, all who labor and are heavy laden, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. For my yoke is easy, and my burden is light. Notice Jesus doesn't say, 'Try harder.' He says, 'Come to me.' Stop pulling alone. Get in the yoke with Him.", 
+    prayer: "Jesus, I am tired of carrying my burdens alone. I take Your yoke today. Teach me Your gentle way and give rest to my soul. Amen." 
+  },
   // Day 19
-  { reference: "Psalm 51:12", reflection: "Restore to me the joy of your salvation. When we lose sight of grace, we lose our joy. We need God to restore that joy to us.", prayer: "Lord, restore the joy of my salvation today. Help me to remember the great grace I have received in You. Amen." },
+  { 
+    theme: "A renewed Mind",
+    reference: "Ephesians 4:23", 
+    reflection: "And to be renewed in the spirit of your minds, and to put on the new self, created after the likeness of God in true righteousness and holiness. Renewal is not just about stopping bad habits—it's about putting on the new self. It's a deliberate choice to clothe yourself in the character of Christ. The old self is gone. Put on the new.", 
+    prayer: "Lord, help me to put on the new self today. Renew my mind and let my life reflect Your righteousness and holiness. Amen." 
+  },
   // Day 20
-  { reference: "1 Peter 1:18-19", reflection: "You were ransomed from the futile ways inherited from your forefathers, not with perishable things such as silver or gold, but with the precious blood of Christ.", prayer: "Father, thank You for the precious blood of Jesus that ransomed me. Help me to live a life worthy of that sacrifice. Amen." },
+  { 
+    theme: "The God Who Satisfies",
+    reference: "Psalm 107:9", 
+    reflection: "For he satisfies the longing soul, and the hungry soul he fills with good things. There is a longing in every human heart that nothing in this world can satisfy. Not success. Not relationships. Not possessions. Only God can satisfy the longing soul. He fills the hungry with good things.", 
+    prayer: "Father, You alone satisfy the longing of my soul. Fill me with Your good things today. Amen." 
+  },
   // Day 21
-  { reference: "Romans 6:23", reflection: "For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord. Sin brings death, but God offers life.", prayer: "Father, thank You for the free gift of eternal life. Help me to live a life that honors the sacrifice of Jesus. Amen." },
+  { 
+    theme: "Strength for the Weary",
+    reference: "Isaiah 40:29", 
+    reflection: "He gives power to the faint, and to him who has no might he increases strength. When we are weak, God is strong. Are you tired today? God has a special promise for you: He gives power to the faint. Not to the strong, not to the capable, but to the ones who have nothing left. If you feel weak today, you are exactly the candidate for God's strength.", 
+    prayer: "Lord, I am tired today. Give me Your power and increase my strength to keep going. Amen." 
+  },
   // Day 22
-  { reference: "Galatians 2:20", reflection: "I have been crucified with Christ. It is no longer I who live, but Christ who lives in me. Our lives are not our own; we belong to Christ.", prayer: "Lord, help me to live out my identity in Christ today. Let my life be a reflection of Your love and sacrifice. Amen." },
+  { 
+    theme: "A Heart of Thanksgiving",
+    reference: "Colossians 3:16", 
+    reflection: "Let the word of Christ dwell in you richly, teaching and admonishing one another in all wisdom, singing psalms and hymns and spiritual songs, with thankfulness in your hearts to God. The Word of Christ, dwelling richly, produces thankfulness. The more you fill your heart with Scripture, the more grateful you become. Gratitude is not a personality trait—it's a byproduct of a Word-filled heart.", 
+    prayer: "Lord, let Your Word dwell richly in me today. Fill my heart with thankfulness. Amen." 
+  },
   // Day 23
-  { reference: "Colossians 3:3", reflection: "For you have died, and your life is hidden with Christ in God. Our true life is found in our union with Christ.", prayer: "Lord, help me to live as one who has died to sin and is alive in Christ. Let my life be hidden with You today. Amen." },
+  { 
+    theme: "Rooted in Love",
+    reference: "Ephesians 3:17", 
+    reflection: "So that Christ may dwell in your hearts through faith—that you, being rooted and grounded in love, may have strength to comprehend with all the saints what is the breadth and length and height and depth. Roots are hidden, but they determine everything. A tree's height above ground is limited by its depth below ground. The deeper your roots in Christ's love, the stronger you stand.", 
+    prayer: "Father, root me deeply in Your love today. Let me know the breadth, length, height, and depth of the love of Christ. Amen." 
+  },
   // Day 24
-  { reference: "1 Corinthians 10:31", reflection: "So, whether you eat or drink, or whatever you do, do all to the glory of God. Even the smallest, mundane tasks can be acts of worship.", prayer: "Father, help me to do everything today for Your glory. Let my life be a living testimony to Your goodness. Amen." },
+  { 
+    theme: "The Lord Is My Strength",
+    reference: "Habakkuk 3:19", 
+    reflection: "God, the Lord, is my strength; he makes my feet like the deer's; he makes me tread on my high places. Deer are sure-footed. They can climb steep, rocky places without slipping. God doesn't just give you strength—He gives you sure-footed strength. Whatever steep path you're facing today, God will give you the strength and stability to walk it.", 
+    prayer: "Lord, You are my strength. Make my feet like the deer's and help me to walk on the high places. Amen." 
+  },
   // Day 25
-  { reference: "Matthew 11:28", reflection: "Come to me, all who labor and are heavy laden, and I will give you rest. The invitation to rest is for the depths of our souls.", prayer: "Jesus, I am tired. I bring my heavy burdens to You today. Replace my exhaustion with Your gentle rest. Amen." },
+  { 
+    theme: "Renewed Day by Day",
+    reference: "2 Corinthians 4:16", 
+    reflection: "So we do not lose heart. Though our outer self is wasting away, our inner self is being renewed day by day. Your body may be aging. Your circumstances may be hard. But your inner self is being renewed day by day. This is a daily renewal—a constant, ongoing work of the Spirit. Don't lose heart. The outer is temporary; the inner is eternal.", 
+    prayer: "Father, thank You for renewing my inner self day by day. Help me to focus on the eternal and not the temporary. Amen." 
+  },
   // Day 26
-  { reference: "Hebrews 4:16", reflection: "Let us then with confidence draw near to the throne of grace, that we may receive mercy and find grace to help in time of need.", prayer: "Father, help me to draw near to Your throne today with confidence. Thank You for the mercy and grace You freely give. Amen." },
+  { 
+    theme: "A Faith That Grows",
+    reference: "2 Thessalonians 1:3", 
+    reflection: "We ought always to give thanks to God for you, brothers, as is right, because your faith is growing abundantly, and the love of every one of you for one another is increasing. Faith that grows abundantly. Love that increases. These are the signs of spiritual health. The question is not whether your faith is perfect—it's whether it's growing. Growth is the evidence of life.", 
+    prayer: "Lord, help my faith to grow abundantly today. Increase my love for others. Amen." 
+  },
   // Day 27
-  { reference: "Psalm 34:18", reflection: "The Lord is close to the brokenhearted and saves those who are crushed in spirit. When we feel crushed, He is nearer than we think.", prayer: "Father, Thank You for being near to me when I am hurting. Please bring healing and comfort to my heart today. Amen." },
+  { 
+    theme: "The God of Second Chances",
+    reference: "Micah 7:18", 
+    reflection: "Who is a God like you, pardoning iniquity and passing over transgression for the remnant of his inheritance? He does not retain his anger forever, because he delights in steadfast love. God doesn't just forgive—He delights in forgiving. He doesn't hold a grudge. He doesn't keep a record. He pardons iniquity and passes over transgression. If you've been carrying guilt, let it go. He delights in showing you mercy.", 
+    prayer: "Father, thank You for pardoning my sin and delighting in showing me mercy. Help me to receive Your forgiveness today. Amen." 
+  },
   // Day 28
-  { reference: "Lamentations 3:25", reflection: "The Lord is good to those who wait for him, to the soul who seeks him. Waiting on God is never wasted time.", prayer: "Lord, help me to wait for You with a hopeful heart. You are good to those who seek You. Amen." },
+  { 
+    theme: "The God Who Makes All Things New",
+    reference: "Revelation 21:5", 
+    reflection: "And he who was seated on the throne said, 'Behold, I am making all things new.' Also he said, 'Write this down, for these words are trustworthy and true.' God is in the business of making things new. Not just patching up—renewing. Not just repairing—recreating. Whatever is broken in your life, He can make it new. Whatever is old, He can make it fresh.", 
+    prayer: "Father, thank You for making all things new. Renew the broken places in my life today. Amen." 
+  },
   // Day 29
-  { reference: "Romans 8:11", reflection: "If the Spirit of him who raised Jesus from the dead dwells in you, he who raised Christ Jesus from the dead will also give life to your mortal bodies through his Spirit who dwells in you.", prayer: "Lord, thank You for the power of Your Spirit living within me. Help me to rely on that power today. Amen." },
+  { 
+    theme: "Walking in the Spirit",
+    reference: "Galatians 5:16", 
+    reflection: "But I say, walk by the Spirit, and you will not gratify the desires of the flesh. Walking in the Spirit is not a one-time decision—it's a daily direction. It's choosing, moment by moment, to follow His leading instead of your own impulses. You don't have to fight temptation alone. Walk by the Spirit, and the flesh loses its power.", 
+    prayer: "Holy Spirit, lead me today. Help me to walk by Your Spirit and not gratify the desires of the flesh. Amen." 
+  },
   // Day 30
-  { reference: "Psalm 130:5", reflection: "I wait for the Lord, my soul waits, and in his word I hope. Waiting is hard, but waiting with hope in God's Word is powerful.", prayer: "Lord, help me to wait for You with a hopeful heart. My soul waits for You today. Amen." },
+  { 
+    theme: "The Lord Is My Portion",
+    reference: "Psalm 73:26", 
+    reflection: "My flesh and my heart may fail, but God is the strength of my heart and my portion forever. Everything else may fail. Your body may fail. Your heart may fail. Your relationships may fail. Your plans may fail. But God never fails. He is the strength of your heart and your portion forever. When everything else is stripped away, He remains.", 
+    prayer: "Father, You are the strength of my heart and my portion forever. When everything else fails, help me to hold onto You. Amen." 
+  },
   // Day 31
-  { reference: "Isaiah 26:3", reflection: "You keep him in perfect peace whose mind is stayed on you, because he trusts in you. Peace comes from a mind fixed on God.", prayer: "Father, help me to fix my mind on You today. Fill me with Your perfect peace as I trust in You. Amen." }
+  { 
+    theme: "Faithful to Complete the Work",
+    reference: "Philippians 1:6", 
+    reflection: "And I am sure of this, that he who began a good work in you will bring it to completion at the day of Jesus Christ. God isn't finished with you yet. You may look at your life and see rough edges, incomplete growth, and areas that still need work. But the One who started the work is faithful to finish it. You are a work in progress, but the Artist never abandons His masterpiece.", 
+    prayer: "Lord, thank You for the good work You have started in me. Help me to trust that You will bring it to completion. Amen." 
+  }
 ];

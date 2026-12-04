@@ -1,6 +1,5 @@
 import type { DailyReference } from '../types';
 
-// 1. IMPORT YOUR MONTHS HERE // ...
 import { decemberVerses } from './december';
 import { januaryVerses } from './january';
 import { februaryVerses } from './february';
@@ -8,8 +7,12 @@ import { marchVerses } from './march';
 import { aprilVerses } from './april';
 import { mayVerses } from './may';
 import { juneVerses } from './june';
+import { julyVerses } from './july';
+import { augustVerses } from './august';
+import { septemberVerses } from './september';
+import { octoberVerses } from './october';
+import { novemberVerses } from './november';
 
-// 2. MAP THEM TO THEIR MONTH NUMBER
 const monthArrays: Record<number, DailyReference[]> = {
   1: januaryVerses,
   2: februaryVerses,
@@ -17,31 +20,25 @@ const monthArrays: Record<number, DailyReference[]> = {
   4: aprilVerses,
   5: mayVerses,
   6: juneVerses,
+  7: julyVerses,
+  8: augustVerses,
+  9: septemberVerses,
+  10: octoberVerses,
+  11: novemberVerses,
   12: decemberVerses
 };
 
-// Fallback if a month is missing
-const fallbackVerse: DailyReference = {
-  reference: "Psalm 118:24",
-  reflection: "This is the day the Lord has made; let us rejoice and be glad in it.",
-  prayer: "Father, Thank You for the gift of today. Help me to find joy in Your presence. Amen."
-};
-
-export function getDailyReference(date: Date = new Date()): DailyReference {
-  const month = date.getMonth() + 1; // 1-12
+export function getDailyReference(date: Date = new Date()): DailyReference | null {
+  const month = date.getMonth() + 1;
   const day = date.getDate();
 
-  // Get the array for the current month
   const currentMonthVerses = monthArrays[month];
 
-  // If the month file hasn't been created yet, return the fallback verse
   if (!currentMonthVerses || currentMonthVerses.length === 0) {
-    return fallbackVerse;
+    return null;
   }
 
-  // Return the exact verse for the day (Day 1 = index 0)
   const safeIndex = (day - 1) % currentMonthVerses.length;
-  
   return currentMonthVerses[safeIndex];
 }
 
