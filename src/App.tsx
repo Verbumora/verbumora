@@ -889,9 +889,9 @@ if (imageToShare) {
     );
 
     const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    gradient.addColorStop(0, "rgba(10, 35, 29, 0.65)");
-    gradient.addColorStop(0.45, "rgba(10, 35, 29, 0.78)");
-    gradient.addColorStop(1, "rgba(10, 35, 29, 0.92)");
+    gradient.addColorStop(0, "rgba(0, 0, 0, 0.35)");   // Darker at top so white text pops
+    gradient.addColorStop(0.45, "rgba(0, 0, 0, 0.65)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0.85)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   } catch (imgErr) {
@@ -1329,6 +1329,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
           </div>
 
             <div
+              key={heroImage}
               className="hero-scripture-card"
               style={{
                 backgroundImage: heroImage ? `url(${heroImage})` : "none",
@@ -1860,6 +1861,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
             </div>
 
             <div
+              key={reflectionImage} 
               className="hero-scripture-card"
               style={{
                 backgroundImage: reflectionImage
@@ -2000,6 +2002,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
             </div>
 
             <div
+              key={prayerImage}
               className="hero-scripture-card"
               style={{
                 backgroundImage: prayerImage ? `url(${prayerImage})` : "none",
