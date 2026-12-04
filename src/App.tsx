@@ -199,7 +199,13 @@ const openNoteEditor = (dk: string) => {
   const [prayShareData, setPrayShareData] = useState<string | null>(null);
   const [reflectShareData, setReflectShareData] = useState<string | null>(null);
 
-  const { reference, reflection, prayer } = getDailyReference(displayDate);
+  const dailyRef = getDailyReference(displayDate) || { 
+  reference: "Psalm 118:24", 
+  reflection: "This is the day the Lord has made; let us rejoice and be glad in it.", 
+  prayer: "Father, Thank You for the gift of today. Help me to find joy in Your presence. Amen.",
+  theme: "Today's Scripture" 
+};
+const { reference, reflection, prayer } = dailyRef;
   const dateKey = getDateKey(displayDate);
   const selectedPlan = READING_PLANS.find((plan) => plan.id === selectedPlanId) ?? null;
   const selectedPlanDay = selectedPlan?.days[selectedPlanDayIndex] ?? null;
@@ -1342,7 +1348,7 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                 fontWeight: 900,
                 fontStyle: "bold italic"
               }}>
-                {getDailyReference(displayDate).theme || "Today's Scripture"}
+                {dailyRef?.theme || "Today's Scripture"}
               </span>
             </div>
 
@@ -3178,7 +3184,7 @@ if (dateKey && noteText) {
 <NoteEditor
   isOpen={noteEditorOpen}
   dateKey={noteEditorDateKey ?? dateKey}
-  existing={getNote(noteEditorDateKey ?? dateKey)}
+  existing={getNote(noteEditorDateKey ?? dateKey) || undefined}
   onClose={() => {
     setNoteEditorOpen(false);
     setNoteEditorDateKey(null);
@@ -3191,7 +3197,7 @@ if (dateKey && noteText) {
       <NoteEditor
         isOpen={noteEditorOpen}
         dateKey={noteEditorDateKey ?? dateKey}
-        existing={getNote(noteEditorDateKey ?? dateKey)}
+        existing={getNote(noteEditorDateKey ?? dateKey) || undefined}
         onClose={() => {
           setNoteEditorOpen(false);
           setNoteEditorDateKey(null);
@@ -3204,7 +3210,7 @@ if (dateKey && noteText) {
       <NoteEditor
         isOpen={planNoteEditorOpen}
         dateKey={planNoteKey ?? "plan-journal"}
-        existing={planNoteKey ? getNote(planNoteKey) : undefined}
+        existing={(planNoteKey ? getNote(planNoteKey) : undefined) || undefined}
         onClose={() => {
           setPlanNoteEditorOpen(false);
           setPlanNoteKey(null);
