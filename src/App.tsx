@@ -309,7 +309,7 @@ const { reference, reflection, prayer } = dailyRef;
     try {
       // 1. Hero Image
       const res1 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+moody+dark+landscape+peace&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+landscape+dusk&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res1.ok) {
@@ -331,7 +331,7 @@ const { reference, reflection, prayer } = dailyRef;
 
       // 2. Prayer Image
       const res2 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+praying+hands+faith&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+praying+dusk&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res2.ok) {
@@ -353,7 +353,7 @@ const { reference, reflection, prayer } = dailyRef;
 
       // 3. Reflection Image
       const res3 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+peaceful+forest+path+sunlight&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+forest+fog&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res3.ok) {
@@ -375,7 +375,7 @@ const { reference, reflection, prayer } = dailyRef;
 
       // 4. Peace Plan Image
       const res4 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+calm+lake+peaceful+nature&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+lake+sunset&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res4.ok) {
@@ -389,7 +389,7 @@ const { reference, reflection, prayer } = dailyRef;
 
       // 5. Faith Plan Image
       const res5 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+mountain+path+journey+faith&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+mountain+fog&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res5.ok) {
@@ -403,7 +403,7 @@ const { reference, reflection, prayer } = dailyRef;
 
       // 6. Hope Plan Image
       const res6 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+sunrise+light+breaking+clouds+hope&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+sunrise+clouds&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res6.ok) {
