@@ -309,7 +309,7 @@ const { reference, reflection, prayer } = dailyRef;
     try {
       // 1. Hero Image
       const res1 = await fetch(
-        `https://api.unsplash.com/search/photos?query=${seasonQuery}+nature+landscape+mountains+peace&orientation=portrait&per_page=1${pageParam}`,
+        `https://api.unsplash.com/search/photos?query=${seasonQuery}+moody+dark+landscape+peace&orientation=portrait&per_page=1${pageParam}`,
         { headers: { Authorization: `Client-ID ${accessKey}` } }
       );
       if (res1.ok) {
@@ -890,7 +890,7 @@ if (imageToShare) {
     );
 
     const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    gradient.addColorStop(0, "rgba(0, 0, 0, 0.35)");   // Darker at top so white text pops
+    gradient.addColorStop(0, "rgba(0, 0, 0, 0.6)");   // Darker at top so white text pops
     gradient.addColorStop(0.45, "rgba(0, 0, 0, 0.65)");
     gradient.addColorStop(1, "rgba(0, 0, 0, 0.85)");
     ctx.fillStyle = gradient;
