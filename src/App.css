@@ -1779,11 +1779,12 @@ button:focus-visible {
 
   /* 4. Text styling */
   .hero-overlay .scripture-text {
-    font-size: 1.25rem; 
+    font-size: 1.3rem; /* Slightly larger */
     line-height: 1.5;
-    font-weight: 500;
-    /* Stronger text shadow to ensure readability on mobile */
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9);
+    font-weight: 600; /* Bolder text */
+    color: #FFFFFF; /* Pure white */
+    /* Very strong shadow for maximum contrast */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 1), 0 2px 4px rgba(0, 0, 0, 1);
     overflow-wrap: break-word;
     word-break: break-word;
     hyphens: auto;
