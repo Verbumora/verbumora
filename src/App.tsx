@@ -1359,16 +1359,18 @@ const generateCalendar = (): Array<CalendarDay | null> => {
             )}
           </div>
 
-            <div
-              key={heroImage}
-              className="hero-scripture-card"
-              style={{
-                backgroundImage: heroImage ? `url(${heroImage})` : "none",
-                backgroundColor: heroImage
-                  ? "transparent"
-                  : "var(--color-forest)",
-              }}
-            >
+              <div
+                key={heroImage}
+                className="hero-scripture-card"
+                style={{
+                  backgroundImage: heroImage 
+                    ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.65), rgba(10, 20, 15, 0.9)), url(${heroImage})` 
+                    : "none",
+                  backgroundColor: heroImage
+                    ? "transparent"
+                    : "var(--color-forest)",
+                }}
+              >
               <div className="hero-overlay">
                 <span className="card-label">
                   {viewingDate ? "SCRIPTURE FOR THIS DAY" : "TODAY'S SCRIPTURE"}
@@ -1619,16 +1621,16 @@ const generateCalendar = (): Array<CalendarDay | null> => {
 
                 <div
                   className="hero-scripture-card plan-hero-card"
-                  style={{
-                    backgroundImage: selectedPlan.id === "peace"
-                      ? (peaceImage ? `url(${peaceImage})` : `url(${selectedPlan.image})`)
-                      : selectedPlan.id === "faith"
-                        ? (faithImage ? `url(${faithImage})` : `url(${selectedPlan.image})`)
-                        : selectedPlan.id === "hope"
-                          ? (hopeImage ? `url(${hopeImage})` : `url(${selectedPlan.image})`)
-                          : `url(${selectedPlan.image})`,
-                    backgroundColor: "var(--color-forest)"
-                  }}
+                style={{
+                  backgroundImage: selectedPlan.id === "peace"
+                    ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${peaceImage ? peaceImage : selectedPlan.image})`
+                    : selectedPlan.id === "faith"
+                      ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${faithImage ? faithImage : selectedPlan.image})`
+                      : selectedPlan.id === "hope"
+                        ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${hopeImage ? hopeImage : selectedPlan.image})`
+                        : `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${selectedPlan.image})`,
+                  backgroundColor: "var(--color-forest)"
+                }}
                 >
                   <div className="hero-overlay">
                     {loadingPlan ? <p className="status-text" style={{ color: "var(--color-cream)" }}>Loading...</p> : planError ? <p className="status-text" style={{ color: "var(--color-cream)" }}>{planError}</p> : (
@@ -1891,18 +1893,18 @@ const generateCalendar = (): Array<CalendarDay | null> => {
               </p>
             </div>
 
-            <div
-              key={reflectionImage} 
-              className="hero-scripture-card"
-              style={{
-                backgroundImage: reflectionImage
-                  ? `url(${reflectionImage})`
-                  : "none",
-                backgroundColor: reflectionImage
-                  ? "transparent"
-                  : "var(--color-forest)",
-              }}
-            >
+                <div
+                  key={reflectionImage} 
+                  className="hero-scripture-card"
+                  style={{
+                    backgroundImage: reflectionImage
+                      ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.65), rgba(10, 20, 15, 0.9)), url(${reflectionImage})`
+                      : "none",
+                    backgroundColor: reflectionImage
+                      ? "transparent"
+                      : "var(--color-forest)",
+                  }}
+>
               <div className="hero-overlay">
                 <span className="card-label">
                   {viewingDate ? "REFLECTION FOR THIS DAY" : "TODAY'S REFLECTION"}
@@ -2032,16 +2034,18 @@ const generateCalendar = (): Array<CalendarDay | null> => {
               </p>
             </div>
 
-            <div
-              key={prayerImage}
-              className="hero-scripture-card"
-              style={{
-                backgroundImage: prayerImage ? `url(${prayerImage})` : "none",
-                backgroundColor: prayerImage
-                  ? "transparent"
-                  : "var(--color-forest)",
-              }}
-            >
+                <div
+                  key={prayerImage}
+                  className="hero-scripture-card"
+                  style={{
+                    backgroundImage: prayerImage 
+                      ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.65), rgba(10, 20, 15, 0.9)), url(${prayerImage})` 
+                      : "none",
+                    backgroundColor: prayerImage
+                      ? "transparent"
+                      : "var(--color-forest)",
+                  }}
+                >
               <div className="hero-overlay">
                 <span className="card-label">
                   {viewingDate ? "PRAYER FOR THIS DAY" : "TODAY'S PRAYER"}
