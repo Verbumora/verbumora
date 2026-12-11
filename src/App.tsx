@@ -1623,12 +1623,12 @@ const generateCalendar = (): Array<CalendarDay | null> => {
                   className="hero-scripture-card plan-hero-card"
                 style={{
                   backgroundImage: selectedPlan.id === "peace"
-                    ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${peaceImage ? peaceImage : selectedPlan.image})`
+                    ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.45), rgba(10, 20, 15, 0.80)), url(${peaceImage ? peaceImage : selectedPlan.image})`
                     : selectedPlan.id === "faith"
-                      ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${faithImage ? faithImage : selectedPlan.image})`
+                      ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.45), rgba(10, 20, 15, 0.80)), url(${faithImage ? faithImage : selectedPlan.image})`
                       : selectedPlan.id === "hope"
-                        ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${hopeImage ? hopeImage : selectedPlan.image})`
-                        : `linear-gradient(to bottom, rgba(10, 20, 15, 0.6), rgba(10, 20, 15, 0.85)), url(${selectedPlan.image})`,
+                        ? `linear-gradient(to bottom, rgba(10, 20, 15, 0.45), rgba(10, 20, 15, 0.80)), url(${hopeImage ? hopeImage : selectedPlan.image})`
+                        : `linear-gradient(to bottom, rgba(10, 20, 15, 0.45), rgba(10, 20, 15, 0.80)), url(${selectedPlan.image})`,
                   backgroundColor: "var(--color-forest)"
                 }}
                 >
