@@ -1146,22 +1146,6 @@ const executeNativeShare = async () => {
   }
 };
 
-  // Facebook: share a branded link (no blank tab, no popup blocker)
-  const executeFacebookShare = () => {
-    const shareUrl = encodeURIComponent(window.location.href);
-    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
-
-    const link = document.createElement("a");
-    link.href = fbUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setShowShareModal(false);
-  };
-
   // Download the generated image
   const executeDownload = async () => {
     if (!modalShareData?.dataUrl) return;
@@ -3024,83 +3008,6 @@ if (dateKey && noteText) {
                 }}
               >
 
-                {/* Facebook */}
-                <button
-                  onClick={executeFacebookShare}
-                  aria-label="Share to Facebook"
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer",
-                    color: "var(--color-forest)",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.75rem",
-                    fontWeight: 500,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "56px",
-                      height: "56px",
-                      borderRadius: "50%",
-                      backgroundColor: "#1877F2",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "white",
-                    }}
-                  >
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                    </svg>
-                  </div>
-                  Facebook
-                </button>
-
-                {/* Instagram */}
-                <button
-                  onClick={executeNativeShare}
-                  aria-label="Share to Instagram"
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer",
-                    color: "var(--color-forest)",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.75rem",
-                    fontWeight: 500,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "56px",
-                      height: "56px",
-                      borderRadius: "50%",
-                      background:
-                        "linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "white",
-                    }}
-                  >
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                    </svg>
-                  </div>
-                  Instagram
-                </button>
-
                 {/* Native Share */}
                 <button
                   onClick={executeNativeShare}
@@ -3138,7 +3045,11 @@ if (dateKey && noteText) {
                     </svg>
                   </div>
                   Share
+                  <p className="share-action-label">
+                  Share via available apps
+                </p>
                 </button>
+                
 
                 {/* Download */}
                 <button
@@ -3177,6 +3088,9 @@ if (dateKey && noteText) {
                     </svg>
                   </div>
                   Download
+                  <p className="share-action-label">
+                    Save the image
+                  </p>
                 </button>
               </div>
             </div>

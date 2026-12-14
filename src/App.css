@@ -1801,3 +1801,11 @@ button:focus-visible {
     flex: none; 
   }
 }
+
+.share-action-label {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #78877D;
+  text-align: center;
+  line-height: 1.4;
+}
